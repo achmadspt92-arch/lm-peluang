@@ -1,0 +1,3456 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Lab Maya 3D Matematika — Peluang Kejadian (Kelas XII SMA)</title>
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #dbe3ef;
+      --border-strong: #c2cee0;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --ink-soft: #64748b;
+
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-soft: #dbeafe;
+
+      --event-a: #059669;
+      --event-a-soft: #d1fae5;
+      --event-a-border: #34d399;
+
+      --event-b: #d97706;
+      --event-b-soft: #fef3c7;
+      --event-b-border: #fbbf24;
+
+      --event-both: #7c3aed;
+      --event-both-soft: #ede9fe;
+      --event-both-border: #a78bfa;
+
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.1);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Roboto", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, select, input {
+      touch-action: manipulation;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 12px 14px 40px;
+    }
+
+    /* 16:9 Main Screen Container (Proyektor / Laptop / Semua Perangkat) */
+    .lab-screen-16x9 {
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 900px) and (min-aspect-ratio: 11/10) {
+      .lab-screen-16x9 {
+        width: min(100%, calc((100vh - 24px) * 16 / 9));
+        aspect-ratio: 16 / 9;
+        background: #e2e8f0;
+        border: 1.5px solid #cbd5e1;
+        border-radius: 20px;
+        padding: 12px;
+        box-shadow: var(--shadow-md);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      .lab-screen-16x9 .lab-header {
+        padding: 11px 16px;
+        margin-bottom: 10px;
+        flex-shrink: 0;
+      }
+
+      .lab-screen-16x9 .tabs-nav {
+        margin-bottom: 10px;
+        flex-shrink: 0;
+      }
+
+      .lab-screen-16x9 .tab-btn {
+        min-height: 48px;
+        padding: 8px 12px;
+      }
+
+      .lab-screen-16x9 .tab-panel {
+        flex: 1 1 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .lab-screen-16x9 .workspace-grid {
+        flex: 1 1 0;
+        min-height: 0;
+        height: 100%;
+        align-items: stretch;
+      }
+
+      .lab-screen-16x9 .workspace-grid > .card,
+      .lab-screen-16x9 .workspace-grid > .right-stack {
+        height: 100%;
+        min-height: 0;
+        overflow-y: auto;
+        scrollbar-width: thin;
+      }
+
+      .lab-screen-16x9 #tab3 {
+        overflow-y: auto;
+        scrollbar-width: thin;
+      }
+
+      .lab-screen-16x9 #tab3 .workspace-grid {
+        height: auto;
+        flex: none;
+      }
+
+      .lab-screen-16x9 #tab3 .workspace-grid > .card,
+      .lab-screen-16x9 #tab3 .workspace-grid > .right-stack {
+        height: auto;
+        overflow: visible;
+      }
+    }
+
+    /* Mode Paksa Layar 16:9 di perangkat apa pun (termasuk ponsel/tablet potret) */
+    body.force-16x9 .lab-screen-16x9 {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #e2e8f0;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    body.force-16x9 .lab-screen-16x9 .lab-header {
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      flex-shrink: 0;
+    }
+
+    body.force-16x9 .lab-screen-16x9 .tabs-nav {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 8px;
+      flex-shrink: 0;
+    }
+
+    body.force-16x9 .lab-screen-16x9 .tab-btn {
+      min-height: 40px;
+      padding: 6px 8px;
+    }
+
+    body.force-16x9 .lab-screen-16x9 .tab-sub {
+      display: none;
+    }
+
+    body.force-16x9 .lab-screen-16x9 .tab-panel {
+      flex: 1 1 0;
+      min-height: 0;
+      overflow-y: auto;
+    }
+
+    body.force-16x9 .lab-screen-16x9 .workspace-grid {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    body.responsive-full .lab-screen-16x9 {
+      width: 100%;
+      aspect-ratio: auto !important;
+      background: transparent !important;
+      border: none !important;
+      padding: 0 !important;
+      box-shadow: none !important;
+      overflow: visible !important;
+      display: block !important;
+    }
+
+    body.responsive-full .lab-screen-16x9 .workspace-grid > .card,
+    body.responsive-full .lab-screen-16x9 .workspace-grid > .right-stack {
+      height: auto !important;
+      overflow: visible !important;
+    }
+
+    /* Header */
+    .lab-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 48%, #0284c7 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 18px 22px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      perspective: 240px;
+    }
+
+    .lab-header h1 {
+      margin: 0;
+      font-size: clamp(1.12rem, 2.2vw, 1.52rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .lab-header p {
+      margin: 2px 0 0;
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill-tag {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #ffffff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Tabs */
+    .tabs-nav {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .tabs-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 480px) {
+      .tabs-nav {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      border-radius: 12px;
+      padding: 11px 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-height: 56px;
+      box-shadow: var(--shadow-sm);
+      font-family: inherit;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.26);
+    }
+
+    .tab-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.8rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .tab-btn.active .tab-num {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+    }
+
+    .tab-title {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1.25;
+    }
+
+    .tab-sub {
+      display: block;
+      font-size: 0.76rem;
+      opacity: 0.86;
+      margin-top: 2px;
+    }
+
+    /* Main Split Grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-body {
+      padding: 16px;
+    }
+
+    .right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Horizontal Fraction Bar (Vinculum) - NO SLASHES */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      line-height: 1.08;
+      margin: 0 3px;
+      font-weight: 800;
+      font-size: 0.94em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .frac > .num {
+      padding: 0 6px 2px;
+      border-bottom: 2px solid currentColor;
+      text-align: center;
+      min-width: 16px;
+    }
+
+    .frac > .den {
+      padding: 2px 6px 0;
+      text-align: center;
+      min-width: 16px;
+    }
+
+    .frac.frac-lg {
+      font-size: 1.04em;
+    }
+
+    .frac.frac-lg > .num {
+      border-bottom-width: 2.5px;
+      padding-bottom: 4px;
+    }
+
+    .frac.frac-lg > .den {
+      padding-top: 4px;
+    }
+
+    .frac-inline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      vertical-align: middle;
+    }
+
+    /* Controls */
+    .control-group {
+      margin-bottom: 13px;
+    }
+
+    .control-group:last-child {
+      margin-bottom: 0;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    select, input[type="number"], input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.93rem;
+      color: var(--ink);
+      background: #ffffff;
+      min-height: 44px;
+      transition: border-color 0.15s ease;
+    }
+
+    select:focus, input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .segmented {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+    }
+
+    .seg-btn {
+      flex: 1 1 auto;
+      min-height: 36px;
+      padding: 6px 10px;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1.5px solid transparent;
+      border-radius: 10px;
+      padding: 8px 13px;
+      min-height: 40px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: #edf2f7;
+    }
+
+    .btn-sm {
+      min-height: 34px;
+      padding: 5px 10px;
+      font-size: 0.79rem;
+    }
+
+    /* ========================================
+       16:9 INTERACTIVE 3D VIEWPORT ENGINE
+       ======================================== */
+    .stage-16x9 {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 24%, #1e293b 0%, #0f172a 68%, #020617 100%);
+      border: 1.5px solid #334155;
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.5), 0 8px 22px rgba(15, 23, 42, 0.18);
+      perspective: 1050px;
+      user-select: none;
+      touch-action: pan-y;
+      margin-bottom: 12px;
+    }
+
+    .stage-hud-top {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      z-index: 6;
+      gap: 8px;
+    }
+
+    .hud-pill {
+      pointer-events: auto;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: #e2e8f0;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-btn {
+      pointer-events: auto;
+      cursor: pointer;
+      background: rgba(37, 99, 235, 0.86);
+      border: 1px solid rgba(147, 197, 253, 0.5);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .hud-btn:hover {
+      background: #1d4ed8;
+    }
+
+    .stage-floor-3d {
+      position: absolute;
+      left: -15%;
+      right: -15%;
+      bottom: -36%;
+      height: 85%;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.16) 1px, transparent 1px);
+      background-size: 34px 34px;
+      transform: rotateX(72deg);
+      transform-origin: center center;
+      mask-image: radial-gradient(ellipse at center, black 35%, transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 78%);
+      pointer-events: none;
+    }
+
+    .scene-3d-world {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      padding: 28px 18px 18px;
+    }
+
+    /* True 3D Cube Die */
+    .cube-wrap-3d {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transform-style: preserve-3d;
+    }
+
+    .cube-3d {
+      --sz: 78px;
+      --half: 39px;
+      width: var(--sz);
+      height: var(--sz);
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.75s cubic-bezier(0.18, 0.89, 0.32, 1.24);
+    }
+
+    .cube-3d.sm {
+      --sz: 62px;
+      --half: 31px;
+    }
+
+    .cube-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: linear-gradient(145deg, #ffffff 0%, #e2e8f0 100%);
+      box-shadow: inset 0 0 12px rgba(15, 23, 42, 0.12);
+      display: grid;
+      place-items: center;
+      backface-visibility: visible;
+    }
+
+    .cube-3d.accent-a .cube-face {
+      background: linear-gradient(145deg, #ecfdf5 0%, #a7f3d0 100%);
+      border-color: #10b981;
+    }
+
+    .cube-3d.accent-b .cube-face {
+      background: linear-gradient(145deg, #fffbeb 0%, #fde68a 100%);
+      border-color: #f59e0b;
+    }
+
+    .cube-face.f1 { transform: rotateY(0deg) translateZ(var(--half)); }
+    .cube-face.f6 { transform: rotateY(180deg) translateZ(var(--half)); }
+    .cube-face.f2 { transform: rotateY(90deg) translateZ(var(--half)); }
+    .cube-face.f5 { transform: rotateY(-90deg) translateZ(var(--half)); }
+    .cube-face.f3 { transform: rotateX(90deg) translateZ(var(--half)); }
+    .cube-face.f4 { transform: rotateX(-90deg) translateZ(var(--half)); }
+
+    .cube-shadow {
+      width: 68px;
+      height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(0, 0, 0, 0.65) 0%, transparent 72%);
+      transform: translateY(8px);
+    }
+
+    .die-pips {
+      display: grid;
+      grid-template-columns: repeat(3, 9px);
+      grid-template-rows: repeat(3, 9px);
+      gap: 4px;
+    }
+
+    .die-pips.sm {
+      grid-template-columns: repeat(3, 7px);
+      grid-template-rows: repeat(3, 7px);
+      gap: 3px;
+    }
+
+    .pip {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: transparent;
+    }
+
+    .pip.on {
+      background: #0f172a;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+
+    /* 3D Coin */
+    .coin-3d {
+      width: 74px;
+      height: 74px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+    }
+
+    .coin-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 4px solid #fde68a;
+      background: radial-gradient(circle at 32% 28%, #fef08a 0%, #f59e0b 75%, #b45309 100%);
+      color: #451a03;
+      font-weight: 900;
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      backface-visibility: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .coin-face.back {
+      transform: rotateY(180deg);
+      background: radial-gradient(circle at 32% 28%, #e2e8f0 0%, #94a3b8 80%, #475569 100%);
+      border-color: #f1f5f9;
+      color: #0f172a;
+    }
+
+    /* 3D Spheres inside 16:9 Stage */
+    .sphere-rack-3d {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      max-width: 92%;
+      transform-style: preserve-3d;
+    }
+
+    .sphere-3d {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, opacity 0.25s ease;
+      background: radial-gradient(circle at 32% 26%, #f8fafc 0%, #64748b 52%, #1e293b 100%);
+      box-shadow: 0 12px 18px rgba(0, 0, 0, 0.45), inset -4px -6px 12px rgba(0, 0, 0, 0.35);
+      border: none;
+      font-family: inherit;
+    }
+
+    .sphere-3d::after {
+      content: "";
+      position: absolute;
+      top: 7px;
+      left: 11px;
+      width: 16px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.55);
+      transform: rotate(-28deg);
+      pointer-events: none;
+    }
+
+    .sphere-3d.red {
+      background: radial-gradient(circle at 32% 26%, #fecaca 0%, #ef4444 48%, #7f1d1d 100%);
+    }
+
+    .sphere-3d.blue {
+      background: radial-gradient(circle at 32% 26%, #bfdbfe 0%, #2563eb 48%, #1e3a8a 100%);
+    }
+
+    .sphere-3d.in-a {
+      background: radial-gradient(circle at 32% 26%, #d1fae5 0%, #10b981 50%, #064e3b 100%);
+      box-shadow: 0 0 0 3px #6ee7b7, 0 14px 22px rgba(16, 185, 129, 0.42);
+      transform: translateY(-6px) translateZ(16px);
+    }
+
+    .sphere-3d.in-b {
+      background: radial-gradient(circle at 32% 26%, #fef3c7 0%, #f59e0b 50%, #78350f 100%);
+      box-shadow: 0 0 0 3px #fcd34d, 0 14px 22px rgba(245, 158, 11, 0.42);
+      transform: translateY(-4px) translateZ(12px);
+    }
+
+    .sphere-3d.in-both {
+      background: radial-gradient(circle at 32% 26%, #ede9fe 0%, #8b5cf6 50%, #4c1d95 100%);
+      box-shadow: 0 0 0 3px #c4b5fd, 0 16px 24px rgba(139, 92, 246, 0.5);
+      transform: translateY(-10px) translateZ(24px) scale(1.06);
+    }
+
+    .sphere-3d.red.in-a, .sphere-3d.blue.in-a { box-shadow: 0 0 0 3.5px #34d399, 0 14px 22px rgba(16, 185, 129, 0.45); transform: translateY(-6px); }
+    .sphere-3d.red.in-b, .sphere-3d.blue.in-b { box-shadow: 0 0 0 3.5px #fbbf24, 0 14px 22px rgba(245, 158, 11, 0.45); transform: translateY(-4px); }
+    .sphere-3d.red.in-both, .sphere-3d.blue.in-both { box-shadow: 0 0 0 3.5px #c4b5fd, 0 16px 24px rgba(139, 92, 246, 0.55); transform: translateY(-10px) scale(1.07); }
+
+    .sphere-3d.rolled-hit {
+      outline: 3.5px solid #38bdf8;
+      outline-offset: 3px;
+      transform: translateY(-12px) scale(1.12);
+    }
+
+    .sphere-3d.dimmed {
+      opacity: 0.18;
+      transform: scale(0.84) translateZ(-20px);
+      filter: grayscale(0.75);
+    }
+
+    .sphere-num {
+      font-size: 1.05rem;
+      line-height: 1;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+    }
+
+    .sphere-sub {
+      font-size: 0.6rem;
+      opacity: 0.92;
+      font-weight: 700;
+    }
+
+    /* 3D Isometric Board inside 16:9 stage for 2 dice */
+    .iso-board-3d {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+      padding: 10px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1.5px solid rgba(148, 163, 184, 0.35);
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.48);
+      transform: rotateX(22deg) rotateZ(-6deg);
+      transform-style: preserve-3d;
+      width: min(300px, 52vw);
+    }
+
+    .iso-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: grid;
+      place-items: center;
+      font-size: 0.62rem;
+      font-weight: 800;
+      color: #cbd5e1;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+
+    .iso-cell.in-a {
+      background: #10b981;
+      color: #ffffff;
+      border-color: #a7f3d0;
+      transform: translateZ(8px);
+      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.45);
+    }
+
+    .iso-cell.in-b {
+      background: #f59e0b;
+      color: #ffffff;
+      border-color: #fde68a;
+      transform: translateZ(6px);
+    }
+
+    .iso-cell.in-both {
+      background: #8b5cf6;
+      color: #ffffff;
+      border-color: #ddd6fe;
+      transform: translateZ(12px);
+      box-shadow: 0 6px 14px rgba(139, 92, 246, 0.5);
+    }
+
+    .iso-cell.dimmed {
+      opacity: 0.16;
+      transform: translateZ(-4px);
+    }
+
+    .iso-cell.rolled-hit {
+      outline: 2.5px solid #38bdf8;
+      transform: translateZ(16px) scale(1.1);
+    }
+
+    /* 16:9 SVG 3D Diagram Frame */
+    .svg-frame-16x9 {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid #cbd5e1;
+      background: linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
+    }
+
+    .svg-frame-16x9 svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Visual Stage Below 3D Viewport */
+    .visual-stage {
+      background:
+        radial-gradient(#cbd5e1 1px, transparent 1px) 0 0 / 18px 18px,
+        #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      margin-bottom: 10px;
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      border: 1.5px solid rgba(0, 0, 0, 0.18);
+      display: inline-block;
+    }
+
+    .sw-a { background: var(--event-a-soft); border-color: var(--event-a); }
+    .sw-b { background: var(--event-b-soft); border-color: var(--event-b); }
+    .sw-both { background: var(--event-both-soft); border-color: var(--event-both); }
+    .sw-none { background: #ffffff; border-color: #cbd5e1; }
+    .sw-dim { background: #e2e8f0; border-color: #cbd5e1; opacity: 0.55; }
+
+    /* Interactive Detail Cards / Matrix */
+    .sample-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      padding: 6px 2px;
+    }
+
+    .die-card {
+      width: 66px;
+      height: 66px;
+      border-radius: 13px;
+      border: 2px solid var(--border-strong);
+      background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      box-shadow: 0 4px 0 #cbd5e1;
+      user-select: none;
+    }
+
+    .die-card:hover { transform: translateY(-2px); }
+    .die-card.in-a { background: var(--event-a-soft); border-color: var(--event-a); box-shadow: 0 4px 0 #34d399; }
+    .die-card.in-b { background: var(--event-b-soft); border-color: var(--event-b); box-shadow: 0 4px 0 #fbbf24; }
+    .die-card.in-both { background: var(--event-both-soft); border-color: var(--event-both); box-shadow: 0 4px 0 #a78bfa; }
+    .die-card.rolled-hit { outline: 3px solid #2563eb; outline-offset: 2px; }
+    .die-card.dimmed { opacity: 0.22; filter: grayscale(0.75); }
+
+    .die-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+    }
+
+    .matrix-scroll {
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .dice-matrix {
+      width: 100%;
+      min-width: 350px;
+      border-collapse: separate;
+      border-spacing: 5px;
+      table-layout: fixed;
+    }
+
+    .dice-matrix th {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+      padding: 4px 2px;
+      text-align: center;
+    }
+
+    .dice-matrix td {
+      text-align: center;
+      padding: 6px 2px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 0 #dbe3ef;
+      transition: all 0.12s ease;
+      user-select: none;
+    }
+
+    .dice-matrix td:hover { border-color: var(--primary); transform: scale(1.04); }
+    .dice-matrix td.in-a { background: var(--event-a-soft); border-color: var(--event-a); color: #065f46; box-shadow: 0 2px 0 #34d399; }
+    .dice-matrix td.in-b { background: var(--event-b-soft); border-color: var(--event-b); color: #92400e; box-shadow: 0 2px 0 #fbbf24; }
+    .dice-matrix td.in-both { background: var(--event-both-soft); border-color: var(--event-both); color: #4c1d95; box-shadow: 0 2px 0 #a78bfa; }
+    .dice-matrix td.dimmed { opacity: 0.2; background: #e2e8f0; color: #64748b; box-shadow: none; }
+    .dice-matrix td.rolled-hit { outline: 3px solid #2563eb; outline-offset: 1px; }
+
+    .matrix-sum {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.62rem;
+      font-weight: 600;
+      opacity: 0.78;
+    }
+
+    /* Math Formula & Stat Cards */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 520px) {
+      .stat-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-label {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .stat-val {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .formula-card {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .formula-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .formula-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .math-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin: 7px 0;
+      color: var(--ink);
+    }
+
+    .result-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .res-pill {
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .res-pill.green { background: var(--event-a-soft); color: #065f46; }
+    .res-pill.amber { background: var(--event-b-soft); color: #92400e; }
+    .res-pill.purple { background: var(--event-both-soft); color: #5b21b6; }
+
+    .callout {
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.87rem;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      margin-top: 12px;
+    }
+
+    .callout.info { background: #eff6ff; border-color: #93c5fd; color: #1e3a8a; }
+    .callout.success { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+    .callout.warn { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+    .callout.danger { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+
+    .set-box {
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+      max-height: 86px;
+      overflow-y: auto;
+      color: var(--ink-muted);
+      margin-top: 10px;
+    }
+
+    .dual-visual {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .dual-visual { grid-template-columns: 1fr; }
+    }
+
+    .subpanel {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .subpanel-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 0 0 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Cartesian Grid */
+    .indep-grid {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 4px;
+      font-size: 0.78rem;
+    }
+
+    .indep-grid th {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 4px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .indep-grid th.hl-a { background: var(--event-a-soft); border-color: var(--event-a); color: #065f46; }
+    .indep-grid th.hl-b { background: var(--event-b-soft); border-color: var(--event-b); color: #92400e; }
+
+    .indep-grid td {
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 4px;
+      text-align: center;
+      font-weight: 700;
+      background: #ffffff;
+    }
+
+    .indep-grid td.in-a { background: var(--event-a-soft); border-color: var(--event-a-border); }
+    .indep-grid td.in-b { background: var(--event-b-soft); border-color: var(--event-b-border); }
+    .indep-grid td.in-both {
+      background: var(--event-both-soft);
+      border-color: var(--event-both);
+      color: #4c1d95;
+    }
+
+    .cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      margin-top: 8px;
+    }
+
+    .cmp-table th, .cmp-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .cmp-table th {
+      background: var(--surface-alt);
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    /* Challenges Section */
+    .challenges-section {
+      margin-top: 22px;
+    }
+
+    .challenges-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .challenges-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 1024px) {
+      .challenges-grid { grid-template-columns: 1fr; }
+    }
+
+    .challenge-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .challenge-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      width: fit-content;
+    }
+
+    .challenge-prompt {
+      font-size: 0.91rem;
+      color: var(--ink);
+      margin: 8px 0 0;
+    }
+
+    .die-toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 6px;
+    }
+
+    .die-toggle {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      color: var(--ink);
+      box-shadow: 0 3px 0 #cbd5e1;
+      transition: all 0.14s ease;
+    }
+
+    .die-toggle.selected {
+      background: var(--event-b);
+      border-color: #92400e;
+      color: #ffffff;
+      box-shadow: 0 3px 0 #92400e;
+    }
+
+    .die-toggle.is-a {
+      background: var(--event-a-soft);
+      border-color: var(--event-a);
+      color: #065f46;
+    }
+
+    .die-toggle.selected.is-a {
+      background: var(--event-both);
+      border-color: #4c1d95;
+      color: #ffffff;
+    }
+
+    /* Stacked Horizontal Fraction Input */
+    .frac-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 14px;
+    }
+
+    .frac-input-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .frac-input-stack input {
+      width: 82px;
+      min-height: 38px;
+      padding: 6px 8px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .frac-bar-input {
+      width: 92px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--ink);
+    }
+
+    .sim-log {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="lab-screen-16x9" id="lab-screen-frame">
+    <header class="lab-header">
+      <div class="brand-wrap">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+            <path d="M15 3L26 9V21L15 27L4 21V9L15 3Z" stroke="#38BDF8" stroke-width="2" fill="rgba(56,189,248,0.16)"/>
+            <path d="M15 3V15M15 15L26 9M15 15L4 9" stroke="white" stroke-width="1.8"/>
+            <circle cx="15" cy="21" r="2" fill="#FDE68A"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Lab Maya 3D Matematika: Peluang Kejadian</h1>
+          <p>Simulasi 3D • Layar 16:9 Adaptif Semua Perangkat • Pembagian Garis Mendatar • Kelas XII SMA</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <button type="button" class="pill-tag" id="toggle-screen-mode" style="cursor:pointer;">Layar: 16:9 Adaptif</button>
+        <button type="button" class="pill-tag" id="jump-challenges-btn" style="cursor:pointer;">Tantangan ↓</button>
+        <span class="pill-tag" id="header-score-pill">Skor: 0 dari 3</span>
+      </div>
+    </header>
+
+    <!-- 4 Learning Mode Tabs -->
+    <nav class="tabs-nav" role="tablist" aria-label="Mode Pembelajaran Peluang">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab1">
+        <span class="tab-num">1</span>
+        <span>
+          <span class="tab-title">Ruang Sampel &amp; Kejadian Dasar</span>
+          <span class="tab-sub">Simulasi 3D dadu &amp; bola, P(A), dan P(A')</span>
+        </span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab2">
+        <span class="tab-num">2</span>
+        <span>
+          <span class="tab-title">Kejadian Majemuk (Gabungan &amp; Irisan)</span>
+          <span class="tab-sub">Diagram Venn 3D 16:9, A ∩ B, &amp; P(A ∪ B)</span>
+        </span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab3">
+        <span class="tab-num">3</span>
+        <span>
+          <span class="tab-title">Saling Lepas vs. Saling Bebas</span>
+          <span class="tab-sub">Panggung 3D 1 percobaan vs 2 percobaan</span>
+        </span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab4">
+        <span class="tab-num">4</span>
+        <span>
+          <span class="tab-title">Peluang Kejadian Bersyarat</span>
+          <span class="tab-sub">Penyempitan 3D S → B dan P(A | B)</span>
+        </span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: RUANG SAMPEL & KEJADIAN DASAR -->
+    <section id="tab1" class="tab-panel">
+      <div class="workspace-grid">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Panggung Simulasi 3D (16:9) &amp; Ruang Sampel S</h2>
+            <div class="btn-row">
+              <button class="btn btn-primary btn-sm" id="t1-roll-one">Lempar / Ambil 3D (1×)</button>
+              <button class="btn btn-secondary btn-sm" id="t1-roll-50">Simulasi 50×</button>
+              <button class="btn btn-secondary btn-sm" id="t1-reset-sim">Reset</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <!-- 16:9 3D Viewport -->
+            <div class="stage-16x9" id="t1-stage-3d">
+              <div class="stage-hud-top">
+                <span class="hud-pill">Ruang 3D (16:9) • Seret untuk memutar sudut pandang</span>
+                <button type="button" class="hud-btn" id="t1-reset-cam">Reset Kamera 3D</button>
+              </div>
+              <div class="stage-floor-3d"></div>
+              <div class="scene-3d-world" id="t1-scene-3d"></div>
+            </div>
+
+            <div class="visual-stage">
+              <div class="legend-bar">
+                <span class="legend-item"><span class="swatch sw-a"></span> Anggota Kejadian A</span>
+                <span class="legend-item"><span class="swatch sw-none"></span> Komplemen A' (Bukan A)</span>
+                <span class="legend-item" id="t1-custom-hint" style="color: var(--primary); display: none;">
+                  Klik titik sampel di bawah untuk memilih anggota A!
+                </span>
+              </div>
+              <div id="t1-visual-container"></div>
+              <div id="t1-sim-output" class="sim-log hidden"></div>
+            </div>
+            <div class="set-box" id="t1-set-list"></div>
+          </div>
+        </div>
+
+        <div class="right-stack">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Panel Kontrol Percobaan</h2>
+            </div>
+            <div class="card-body">
+              <div class="control-group">
+                <label class="field-label" for="t1-experiment">Pilih Percobaan</label>
+                <select id="t1-experiment">
+                  <option value="die1">Lempar 1 Dadu 3D (n(S) = 6)</option>
+                  <option value="die2">Lempar 2 Dadu 3D (n(S) = 36)</option>
+                  <option value="balls8">Bola 3D Bernomor 1–8 (n(S) = 8)</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label class="field-label" for="t1-condition">Syarat Kejadian A</label>
+                <select id="t1-condition"></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Analisis Rumus Langkah demi Langkah</h2>
+            </div>
+            <div class="card-body" id="t1-analysis"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: KEJADIAN MAJEMUK -->
+    <section id="tab2" class="tab-panel hidden">
+      <div class="workspace-grid">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Diagram Venn 3D (16:9) &amp; Ruang Sampel</h2>
+            <div class="segmented" role="group" aria-label="Sorot Wilayah">
+              <button class="seg-btn active" data-t2-focus="all">Semua (A ∪ B)</button>
+              <button class="seg-btn" data-t2-focus="a">Hanya A</button>
+              <button class="seg-btn" data-t2-focus="b">Hanya B</button>
+              <button class="seg-btn" data-t2-focus="both">Irisan (A ∩ B)</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <!-- 16:9 3D Venn Viewport -->
+            <div class="svg-frame-16x9" id="t2-venn-container"></div>
+
+            <div class="visual-stage">
+              <div class="legend-bar">
+                <span class="legend-item"><span class="swatch sw-a"></span> Hanya A (A \ B)</span>
+                <span class="legend-item"><span class="swatch sw-b"></span> Hanya B (B \ A)</span>
+                <span class="legend-item"><span class="swatch sw-both"></span> Irisan (A ∩ B)</span>
+                <span class="legend-item"><span class="swatch sw-none"></span> Luar A ∪ B</span>
+              </div>
+              <div id="t2-visual-container"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="right-stack">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Pengaturan Kejadian A dan B</h2>
+            </div>
+            <div class="card-body">
+              <div class="control-group">
+                <label class="field-label" for="t2-experiment">Skenario Percobaan</label>
+                <select id="t2-experiment">
+                  <option value="die2">Lempar 2 Dadu 3D (n(S) = 36)</option>
+                  <option value="balls12">Kantong 12 Bola 3D Bernomor 1–12 (n(S) = 12)</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label class="field-label" for="t2-cond-a">Kejadian A (Hijau)</label>
+                <select id="t2-cond-a"></select>
+              </div>
+              <div class="control-group">
+                <label class="field-label" for="t2-cond-b">Kejadian B (Oranye)</label>
+                <select id="t2-cond-b"></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Perhitungan Gabungan &amp; Irisan</h2>
+            </div>
+            <div class="card-body" id="t2-analysis"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SALING LEPAS VS SALING BEBAS -->
+    <section id="tab3" class="tab-panel hidden">
+      <div class="card" style="margin-bottom: 16px;">
+        <div class="card-body" style="padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+          <div>
+            <strong style="font-size: 0.95rem;">Pilih Sub-Simulasi Konsep 3D:</strong>
+            <span style="font-size: 0.84rem; color: var(--ink-muted); margin-left: 6px;">Bandingkan kejadian dalam 1 percobaan vs 2 percobaan terpisah</span>
+          </div>
+          <div class="segmented">
+            <button class="seg-btn active" id="t3-mode-disjoint">A. Kejadian Saling Lepas (1 Percobaan)</button>
+            <button class="seg-btn" id="t3-mode-indep">B. Kejadian Saling Bebas (2 Percobaan)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-simulasi A: Saling Lepas -->
+      <div id="t3-panel-disjoint" class="workspace-grid">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Panggung 3D (16:9): Saling Lepas (1 Lemparan Dadu)</h2>
+            <button class="btn btn-primary btn-sm" id="t3-disjoint-roll">Lempar Dadu 3D</button>
+          </div>
+          <div class="card-body">
+            <div class="stage-16x9" id="t3-d-stage-3d">
+              <div class="stage-hud-top">
+                <span class="hud-pill">1 Ruang Sampel 3D (16:9) • Seret untuk memutar</span>
+                <button type="button" class="hud-btn" id="t3-d-reset-cam">Reset Kamera 3D</button>
+              </div>
+              <div class="stage-floor-3d"></div>
+              <div class="scene-3d-world" id="t3-d-scene-3d"></div>
+            </div>
+
+            <div class="svg-frame-16x9" id="t3-disjoint-venn"></div>
+
+            <div class="visual-stage">
+              <div class="legend-bar">
+                <span class="legend-item"><span class="swatch sw-a"></span> Kejadian A</span>
+                <span class="legend-item"><span class="swatch sw-b"></span> Kejadian B</span>
+                <span class="legend-item"><span class="swatch sw-both"></span> Irisan A ∩ B</span>
+              </div>
+              <div id="t3-disjoint-visual"></div>
+              <div id="t3-disjoint-simlog" class="sim-log hidden"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="right-stack">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Kontrol Kejadian (1 Percobaan)</h2>
+            </div>
+            <div class="card-body">
+              <div class="control-group">
+                <label class="field-label" for="t3-d-a">Kejadian A</label>
+                <select id="t3-d-a">
+                  <option value="lt3" selected>Mata dadu &lt; 3 ({1, 2})</option>
+                  <option value="even">Mata dadu genap ({2, 4, 6})</option>
+                  <option value="odd">Mata dadu ganjil ({1, 3, 5})</option>
+                  <option value="prime">Mata dadu prima ({2, 3, 5})</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label class="field-label" for="t3-d-b">Kejadian B</label>
+                <select id="t3-d-b">
+                  <option value="eq6" selected>Mata dadu = 6 ({6})</option>
+                  <option value="gt4">Mata dadu &gt; 4 ({5, 6})</option>
+                  <option value="even">Mata dadu genap ({2, 4, 6})</option>
+                  <option value="div3">Kelipatan 3 ({3, 6})</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Analisis Saling Lepas</h2>
+            </div>
+            <div class="card-body" id="t3-disjoint-analysis"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-simulasi B: Saling Bebas -->
+      <div id="t3-panel-indep" class="workspace-grid hidden">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Panggung 3D (16:9): Saling Bebas (2 Percobaan Terpisah)</h2>
+            <button class="btn btn-primary btn-sm" id="t3-indep-roll">Simulasi 2 Tahap 3D</button>
+          </div>
+          <div class="card-body">
+            <div class="stage-16x9" id="t3-i-stage-3d">
+              <div class="stage-hud-top">
+                <span class="hud-pill">2 Percobaan 3D Independen (16:9) • Seret untuk memutar</span>
+                <button type="button" class="hud-btn" id="t3-i-reset-cam">Reset Kamera 3D</button>
+              </div>
+              <div class="stage-floor-3d"></div>
+              <div class="scene-3d-world" id="t3-i-scene-3d"></div>
+            </div>
+
+            <div class="visual-stage">
+              <div class="legend-bar">
+                <span class="swatch sw-a"></span> Tahap 1 memenuhi A &nbsp;
+                <span class="swatch sw-b"></span> Tahap 2 memenuhi B &nbsp;
+                <span class="swatch sw-both"></span> Terjadi Bersama (A ∩ B)
+              </div>
+              <div id="t3-indep-visual"></div>
+              <div id="t3-indep-simlog" class="sim-log hidden"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="right-stack">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Kontrol 2 Percobaan Independen</h2>
+            </div>
+            <div class="card-body">
+              <div class="control-group">
+                <label class="field-label" for="t3-i-scenario">Pilih Skenario</label>
+                <select id="t3-i-scenario">
+                  <option value="coin_die">Lempar Koin 3D &amp; Lempar Dadu 3D (2 × 6 = 12 hasil)</option>
+                  <option value="bag_replace">Ambil Bola 3D 2× dengan Pengembalian (4 Merah, 2 Biru)</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label class="field-label" for="t3-i-a">Kejadian A (Percobaan ke-1)</label>
+                <select id="t3-i-a"></select>
+              </div>
+              <div class="control-group">
+                <label class="field-label" for="t3-i-b">Kejadian B (Percobaan ke-2)</label>
+                <select id="t3-i-b"></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Analisis Saling Bebas</h2>
+            </div>
+            <div class="card-body" id="t3-indep-analysis"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparison Summary Box -->
+      <div class="card" style="margin-top: 16px;">
+        <div class="card-header">
+          <h2 class="card-title">Ringkasan Perbedaan: Saling Lepas vs. Saling Bebas</h2>
+        </div>
+        <div class="card-body" style="padding-top: 8px;">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th>Aspek Pembanding</th>
+                <th>Kejadian Saling Lepas (Mutually Exclusive)</th>
+                <th>Kejadian Saling Bebas (Independent)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Konteks Percobaan</strong></td>
+                <td>Umumnya <strong>1 percobaan</strong> dalam ruang sampel yang sama.</td>
+                <td><strong>2 percobaan terpisah</strong> (atau pengambilan <em>dengan pengembalian</em>).</td>
+              </tr>
+              <tr>
+                <td><strong>Apakah bisa terjadi bersamaan?</strong></td>
+                <td><strong>Tidak mungkin</strong> terjadi bersamaan: <code>A ∩ B = ∅</code> dan <code>P(A ∩ B) = 0</code>.</td>
+                <td><strong>Bisa</strong> terjadi bersamaan: <code>A ∩ B ≠ ∅</code>, hasil tahap 1 tidak mengubah peluang tahap 2.</td>
+              </tr>
+              <tr>
+                <td><strong>Rumus Utama</strong></td>
+                <td><code>P(A ∪ B) = P(A) + P(B)</code></td>
+                <td><code>P(A ∩ B) = P(A) × P(B)</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PELUANG KEJADIAN BERSYARAT -->
+    <section id="tab4" class="tab-panel hidden">
+      <div class="workspace-grid">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Visualisasi 3D (16:9): Penyempitan S → B</h2>
+          </div>
+          <div class="card-body">
+            <div class="stage-16x9" id="t4-stage-3d">
+              <div class="stage-hud-top">
+                <span class="hud-pill">Perbandingan 3D S → B (16:9) • Seret untuk memutar</span>
+                <button type="button" class="hud-btn" id="t4-reset-cam">Reset Kamera 3D</button>
+              </div>
+              <div class="stage-floor-3d"></div>
+              <div class="scene-3d-world" id="t4-scene-3d"></div>
+            </div>
+
+            <div class="visual-stage">
+              <div class="legend-bar">
+                <span class="legend-item"><span class="swatch sw-b"></span> Syarat B (penyebut baru)</span>
+                <span class="legend-item"><span class="swatch sw-both"></span> Anggota A ∩ B (pembilang)</span>
+                <span class="legend-item"><span class="swatch sw-dim"></span> Gugur / di luar syarat B</span>
+              </div>
+              <div class="dual-visual">
+                <div class="subpanel">
+                  <div class="subpanel-title">
+                    <span>1. Ruang Sampel Awal (S)</span>
+                    <span class="res-pill" id="t4-badge-s">n(S) = 8</span>
+                  </div>
+                  <div id="t4-visual-before"></div>
+                </div>
+                <div class="subpanel">
+                  <div class="subpanel-title">
+                    <span>2. Setelah Syarat B Terjadi (S → B)</span>
+                    <span class="res-pill amber" id="t4-badge-b">n(B) = 4</span>
+                  </div>
+                  <div id="t4-visual-after"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="right-stack">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Pengaturan Syarat B &amp; Kejadian A</h2>
+            </div>
+            <div class="card-body">
+              <div class="control-group">
+                <label class="field-label" for="t4-scenario">Pilih Skenario</label>
+                <select id="t4-scenario">
+                  <option value="balls_cb">Kantong 8 Bola 3D Berwarna &amp; Bernomor (1–4 Merah, 5–8 Biru)</option>
+                  <option value="die2_cond">Lempar 2 Dadu 3D (n(S) = 36)</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label class="field-label" for="t4-cond-b">Syarat B (Diketahui Telah Terjadi)</label>
+                <select id="t4-cond-b"></select>
+              </div>
+              <div class="control-group">
+                <label class="field-label" for="t4-cond-a">Kejadian A (Ditanyakan Peluangnya)</label>
+                <select id="t4-cond-a"></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Perhitungan Bertahap P(A | B)</h2>
+            </div>
+            <div class="card-body" id="t4-analysis"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- PANEL TANTANGAN EKSPLORASI -->
+    <section class="challenges-section" id="challenges-section" aria-label="Tantangan Eksplorasi">
+      <div class="challenges-header">
+        <div>
+          <h2 style="margin: 0; font-size: 1.18rem; font-weight: 800;">Tantangan Eksplorasi</h2>
+          <p style="margin: 2px 0 0; font-size: 0.87rem; color: var(--ink-muted);">
+            Gunakan simulasi 3D di atas, lalu tuliskan jawabanmu dalam bentuk pecahan bergaris mendatar!
+          </p>
+        </div>
+        <span class="res-pill" id="challenge-score-badge">Terselesaikan: 0 dari 3</span>
+      </div>
+
+      <div class="challenges-grid">
+        <!-- Tantangan 1 -->
+        <article class="challenge-card">
+          <div>
+            <span class="challenge-badge">Tantangan 1 • Saling Lepas</span>
+            <p class="challenge-prompt">
+              Pada pelemparan <strong>1 dadu</strong> (<code>S = {1,2,3,4,5,6}</code>), diketahui Kejadian
+              <strong style="color: var(--event-a);">A = {2, 3, 5}</strong> (prima).
+              Klik angka dadu untuk membentuk Kejadian <strong style="color: var(--event-b);">B</strong> agar A dan B <strong>saling lepas</strong> sekaligus memenuhi
+              <code>P(A ∪ B) =</code> <span class="frac"><span class="num">5</span><span class="den">6</span></span>!
+            </p>
+            <div class="die-toggle-row" id="c1-dice-toggles" aria-label="Pilih anggota Kejadian B"></div>
+            <div style="font-size: 0.82rem; color: var(--ink-muted);" id="c1-live-preview">
+              B = { } • n(B) = 0
+            </div>
+          </div>
+          <div>
+            <div class="btn-row">
+              <button class="btn btn-primary btn-sm" id="c1-check">Periksa Jawaban</button>
+              <button class="btn btn-secondary btn-sm" id="c1-open-lab">Buka Tab 3</button>
+            </div>
+            <div id="c1-feedback" class="callout hidden"></div>
+          </div>
+        </article>
+
+        <!-- Tantangan 2 -->
+        <article class="challenge-card">
+          <div>
+            <span class="challenge-badge">Tantangan 2 • Gabungan &amp; Irisan</span>
+            <p class="challenge-prompt">
+              Pada pelemparan <strong>2 dadu</strong>, diketahui <strong>A = mata dadu kembar</strong> dan
+              <strong>B = jumlah mata dadu = 8</strong>. Berapakah nilai <code>P(A ∪ B)</code> dalam bentuk <strong>pecahan paling sederhana</strong>?
+            </p>
+            <div class="frac-input-wrap">
+              <span style="font-weight:800;font-size:0.9rem;">P(A ∪ B) =</span>
+              <div class="frac-input-stack">
+                <input type="number" id="c2-num" min="0" max="36" placeholder="pembilang" aria-label="Pembilang Tantangan 2" />
+                <div class="frac-bar-input" aria-hidden="true"></div>
+                <input type="number" id="c2-den" min="1" max="36" placeholder="penyebut" aria-label="Penyebut Tantangan 2" />
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="btn-row">
+              <button class="btn btn-primary btn-sm" id="c2-check">Periksa Jawaban</button>
+              <button class="btn btn-secondary btn-sm" id="c2-open-lab">Lihat di Tab 2</button>
+            </div>
+            <div id="c2-feedback" class="callout hidden"></div>
+          </div>
+        </article>
+
+        <!-- Tantangan 3 -->
+        <article class="challenge-card">
+          <div>
+            <span class="challenge-badge">Tantangan 3 • Peluang Bersyarat</span>
+            <p class="challenge-prompt">
+              Dari kantong berisi <strong>8 bola</strong> bernomor 1–8 (bola <code>1–4</code> Merah, bola <code>5–8</code> Biru). Jika diketahui bola yang terambil berwarna <strong>Biru</strong> (syarat B), berapakah peluang bola itu bernomor <strong>prima</strong>, <code>P(A | B)</code> (pecahan sederhana)?
+            </p>
+            <div class="frac-input-wrap">
+              <span style="font-weight:800;font-size:0.9rem;">P(A | B) =</span>
+              <div class="frac-input-stack">
+                <input type="number" id="c3-num" min="0" max="8" placeholder="pembilang" aria-label="Pembilang Tantangan 3" />
+                <div class="frac-bar-input" aria-hidden="true"></div>
+                <input type="number" id="c3-den" min="1" max="8" placeholder="penyebut" aria-label="Penyebut Tantangan 3" />
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="btn-row">
+              <button class="btn btn-primary btn-sm" id="c3-check">Periksa Jawaban</button>
+              <button class="btn btn-secondary btn-sm" id="c3-open-lab">Cek di Tab 4</button>
+            </div>
+            <div id="c3-feedback" class="callout hidden"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================
+         UTILITIES MATEMATIKA (TANPA GARIS MIRING)
+         ======================== */
+      function gcd(a, b) {
+        a = Math.abs(a);
+        b = Math.abs(b);
+        while (b !== 0) {
+          var t = b;
+          b = a % b;
+          a = t;
+        }
+        return a || 1;
+      }
+
+      function fracHTML(num, den, extraClass) {
+        if (den === 0) return "<strong>Tak terdefinisi</strong>";
+        return (
+          '<span class="frac ' + (extraClass || "") + '">' +
+          '<span class="num">' + num + "</span>" +
+          '<span class="den">' + den + "</span>" +
+          "</span>"
+        );
+      }
+
+      function nestedFracHTML(topNum, topDen, botNum, botDen) {
+        return (
+          '<span class="frac frac-lg">' +
+          '<span class="num">' + fracHTML(topNum, topDen) + "</span>" +
+          '<span class="den">' + fracHTML(botNum, botDen) + "</span>" +
+          "</span>"
+        );
+      }
+
+      function simplifyFraction(num, den) {
+        if (den === 0) {
+          return { valid: false, num: num, den: 0, html: "<strong>Tak terdefinisi (÷ 0)</strong>" };
+        }
+        if (num === 0) {
+          return { valid: true, num: 0, den: 1, isInt: true, html: "<strong>0</strong>", rawHtml: fracHTML(0, den) };
+        }
+        var d = gcd(num, den);
+        var sn = num / d;
+        var sd = den / d;
+        return {
+          valid: true,
+          num: sn,
+          den: sd,
+          isInt: sd === 1,
+          html: sd === 1 ? "<strong>" + sn + "</strong>" : fracHTML(sn, sd),
+          rawHtml: fracHTML(num, den)
+        };
+      }
+
+      function formatDecimal(num, den) {
+        if (den === 0) return "—";
+        var v = num / den;
+        if (Number.isInteger(v)) return v.toFixed(2).replace(".", ",");
+        return v.toFixed(4).replace(/0+$/, "").replace(/\.$/, "").replace(".", ",");
+      }
+
+      function formatPercent(num, den) {
+        if (den === 0) return "—";
+        var pct = (num / den) * 100;
+        var str = Number.isInteger(pct) ? String(pct) : pct.toFixed(2).replace(/0+$/, "").replace(/\.$/, "");
+        return str.replace(".", ",") + "%";
+      }
+
+      function probSummaryHTML(num, den, pillClass) {
+        if (den === 0) {
+          return '<div class="callout danger"><strong>Pembagian dengan 0:</strong> Penyebut bernilai 0 sehingga peluang tidak terdefinisi.</div>';
+        }
+        var simp = simplifyFraction(num, den);
+        return (
+          '<div class="result-badges">' +
+          '<span class="res-pill ' + (pillClass || "") + '">Pecahan sederhana: ' + simp.html + "</span>" +
+          '<span class="res-pill ' + (pillClass || "") + '">Desimal: ' + formatDecimal(num, den) + "</span>" +
+          '<span class="res-pill ' + (pillClass || "") + '">Persentase: ' + formatPercent(num, den) + "</span>" +
+          "</div>"
+        );
+      }
+
+      function isPrime(n) {
+        if (n < 2) return false;
+        for (var i = 2; i * i <= n; i++) {
+          if (n % i === 0) return false;
+        }
+        return true;
+      }
+
+      /* ========================
+         3D ENGINE HELPERS (ORBIT KAMERA & DADU 3D)
+         ======================== */
+      function attachOrbitControls(stageId, sceneId, resetBtnId, defaultRx, defaultRy) {
+        var stage = document.getElementById(stageId);
+        var scene = document.getElementById(sceneId);
+        var rx = defaultRx;
+        var ry = defaultRy;
+        var dragging = false;
+        var lastX = 0, lastY = 0;
+
+        function applyTransform() {
+          scene.style.transform = "rotateX(" + rx + "deg) rotateY(" + ry + "deg)";
+        }
+        applyTransform();
+
+        stage.addEventListener("pointerdown", function (e) {
+          if (e.target.closest("button")) return;
+          dragging = true;
+          lastX = e.clientX;
+          lastY = e.clientY;
+        });
+
+        window.addEventListener("pointermove", function (e) {
+          if (!dragging) return;
+          var dx = e.clientX - lastX;
+          var dy = e.clientY - lastY;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          ry = Math.max(-45, Math.min(45, ry + dx * 0.35));
+          rx = Math.max(-35, Math.min(35, rx - dy * 0.35));
+          applyTransform();
+        });
+
+        window.addEventListener("pointerup", function () {
+          dragging = false;
+        });
+
+        document.getElementById(resetBtnId).addEventListener("click", function () {
+          rx = defaultRx;
+          ry = defaultRy;
+          applyTransform();
+        });
+      }
+
+      var PIP_MAP = {
+        1: [4],
+        2: [0, 8],
+        3: [0, 4, 8],
+        4: [0, 2, 6, 8],
+        5: [0, 2, 4, 6, 8],
+        6: [0, 2, 3, 5, 6, 8]
+      };
+
+      function diePipsHTML(val, small) {
+        var active = PIP_MAP[val] || [];
+        var html = '<div class="die-pips' + (small ? " sm" : "") + '">';
+        for (var i = 0; i < 9; i++) {
+          html += '<span class="pip ' + (active.indexOf(i) !== -1 ? "on" : "") + '"></span>';
+        }
+        html += "</div>";
+        return html;
+      }
+
+      // Rotations to show face N in front
+      var CUBE_FACE_ROT = {
+        1: { x: -16, y: 22 },
+        2: { x: -16, y: -68 },
+        3: { x: -106, y: 22 },
+        4: { x: 74, y: 22 },
+        5: { x: -16, y: 112 },
+        6: { x: -16, y: 202 }
+      };
+
+      function buildCube3DHTML(val, spinCount, accentClass, small) {
+        var rot = CUBE_FACE_ROT[val] || CUBE_FACE_ROT[1];
+        var extra = (spinCount || 0) * 360;
+        var transformStr = "rotateX(" + (rot.x + extra) + "deg) rotateY(" + (rot.y + extra) + "deg)";
+        return (
+          '<div class="cube-wrap-3d">' +
+            '<div class="cube-3d ' + (accentClass || "") + (small ? " sm" : "") + '" style="transform:' + transformStr + ';">' +
+              '<div class="cube-face f1">' + diePipsHTML(1, small) + "</div>" +
+              '<div class="cube-face f2">' + diePipsHTML(2, small) + "</div>" +
+              '<div class="cube-face f3">' + diePipsHTML(3, small) + "</div>" +
+              '<div class="cube-face f4">' + diePipsHTML(4, small) + "</div>" +
+              '<div class="cube-face f5">' + diePipsHTML(5, small) + "</div>" +
+              '<div class="cube-face f6">' + diePipsHTML(6, small) + "</div>" +
+            "</div>" +
+            '<div class="cube-shadow"></div>' +
+          "</div>"
+        );
+      }
+
+      function buildTwoDiceSpace() {
+        var items = [];
+        for (var d1 = 1; d1 <= 6; d1++) {
+          for (var d2 = 1; d2 <= 6; d2++) {
+            items.push({
+              id: d1 + "," + d2,
+              d1: d1,
+              d2: d2,
+              sum: d1 + d2,
+              label: "(" + d1 + "," + d2 + ")"
+            });
+          }
+        }
+        return items;
+      }
+
+      /* ========================
+         TAB NAVIGATION
+         ======================== */
+      var tabButtons = document.querySelectorAll(".tab-btn");
+      var tabPanels = document.querySelectorAll(".tab-panel");
+
+      function switchTab(tabId) {
+        tabButtons.forEach(function (btn) {
+          var active = btn.getAttribute("data-tab") === tabId;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        tabPanels.forEach(function (panel) {
+          panel.classList.toggle("hidden", panel.id !== tabId);
+        });
+      }
+
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          switchTab(btn.getAttribute("data-tab"));
+        });
+      });
+
+      /* ========================
+         TAB 1: RUANG SAMPEL & KEJADIAN DASAR (3D + 16:9)
+         ======================== */
+      var T1_EXPERIMENTS = {
+        die1: {
+          items: [1, 2, 3, 4, 5, 6].map(function (n) {
+            return { id: String(n), val: n, label: String(n) };
+          }),
+          conditions: [
+            { id: "even", label: "Mata dadu genap {2, 4, 6}", fn: function (x) { return x.val % 2 === 0; } },
+            { id: "odd", label: "Mata dadu ganjil {1, 3, 5}", fn: function (x) { return x.val % 2 === 1; } },
+            { id: "prime", label: "Mata dadu prima {2, 3, 5}", fn: function (x) { return isPrime(x.val); } },
+            { id: "ge4", label: "Mata dadu ≥ 4 {4, 5, 6}", fn: function (x) { return x.val >= 4; } },
+            { id: "lt3", label: "Mata dadu < 3 {1, 2}", fn: function (x) { return x.val < 3; } },
+            { id: "custom", label: "Kustom (Klik titik sampel!)", fn: null }
+          ]
+        },
+        die2: {
+          items: buildTwoDiceSpace(),
+          conditions: [
+            { id: "sum_ge8", label: "Jumlah kedua mata dadu ≥ 8", fn: function (x) { return x.sum >= 8; } },
+            { id: "sum_eq7", label: "Jumlah kedua mata dadu = 7", fn: function (x) { return x.sum === 7; } },
+            { id: "sum_le5", label: "Jumlah kedua mata dadu ≤ 5", fn: function (x) { return x.sum <= 5; } },
+            { id: "double", label: "Mata dadu kembar (d₁ = d₂)", fn: function (x) { return x.d1 === x.d2; } },
+            { id: "both_even", label: "Kedua mata dadu genap", fn: function (x) { return x.d1 % 2 === 0 && x.d2 % 2 === 0; } },
+            { id: "diff2", label: "Selisih mata dadu = 2", fn: function (x) { return Math.abs(x.d1 - x.d2) === 2; } },
+            { id: "custom", label: "Kustom (Klik sel pada matriks!)", fn: null }
+          ]
+        },
+        balls8: {
+          items: [1, 2, 3, 4, 5, 6, 7, 8].map(function (n) {
+            return { id: String(n), val: n, label: "Bola " + n };
+          }),
+          conditions: [
+            { id: "mult3", label: "Nomor bola kelipatan 3 {3, 6}", fn: function (x) { return x.val % 3 === 0; } },
+            { id: "even", label: "Nomor bola genap {2, 4, 6, 8}", fn: function (x) { return x.val % 2 === 0; } },
+            { id: "prime", label: "Nomor bola prima {2, 3, 5, 7}", fn: function (x) { return isPrime(x.val); } },
+            { id: "gt5", label: "Nomor bola > 5 {6, 7, 8}", fn: function (x) { return x.val > 5; } },
+            { id: "factor8", label: "Faktor dari 8 {1, 2, 4, 8}", fn: function (x) { return 8 % x.val === 0; } },
+            { id: "custom", label: "Kustom (Klik bola!)", fn: null }
+          ]
+        }
+      };
+
+      var t1State = {
+        exp: "die1",
+        cond: "even",
+        customIds: new Set(["2", "4", "6"]),
+        lastHitId: null,
+        spinCount: 0,
+        simTrials: 0,
+        simHits: 0
+      };
+
+      var t1ExpSelect = document.getElementById("t1-experiment");
+      var t1CondSelect = document.getElementById("t1-condition");
+
+      function populateT1Conditions() {
+        var cfg = T1_EXPERIMENTS[t1State.exp];
+        t1CondSelect.innerHTML = "";
+        cfg.conditions.forEach(function (c) {
+          var opt = document.createElement("option");
+          opt.value = c.id;
+          opt.textContent = c.label;
+          t1CondSelect.appendChild(opt);
+        });
+        t1State.cond = cfg.conditions[0].id;
+        t1CondSelect.value = t1State.cond;
+      }
+
+      function getT1SelectedSet() {
+        var cfg = T1_EXPERIMENTS[t1State.exp];
+        if (t1State.cond === "custom") return t1State.customIds;
+        var condObj = cfg.conditions.find(function (c) { return c.id === t1State.cond; });
+        var set = new Set();
+        cfg.items.forEach(function (item) {
+          if (condObj && condObj.fn(item)) set.add(item.id);
+        });
+        return set;
+      }
+
+      function renderT1Scene3D(selectedSet) {
+        var scene = document.getElementById("t1-scene-3d");
+        if (t1State.exp === "die1") {
+          var val = t1State.lastHitId ? parseInt(t1State.lastHitId, 10) : 2;
+          var isHitA = selectedSet.has(String(val));
+          scene.innerHTML =
+            '<div style="display:flex;align-items:center;gap:28px;flex-wrap:wrap;justify-content:center;transform-style:preserve-3d;">' +
+              buildCube3DHTML(val, t1State.spinCount, isHitA ? "accent-a" : "", false) +
+              '<div style="background:rgba(15,23,42,0.78);border:1px solid rgba(148,163,184,0.3);border-radius:14px;padding:12px 16px;color:#f8fafc;max-width:250px;">' +
+                '<div style="font-size:0.75rem;color:#94a3b8;font-weight:700;">HASIL DADU 3D AKTIF</div>' +
+                '<div style="font-size:1.45rem;font-weight:900;margin:2px 0;">Mata Dadu ' + val + "</div>" +
+                '<div style="font-size:0.84rem;font-weight:700;color:' + (isHitA ? "#34d399" : "#cbd5e1") + ';">' +
+                  (isHitA ? "Memenuhi Kejadian A (∈ A)" : "Di luar Kejadian A (∈ A')") +
+                "</div>" +
+              "</div>" +
+            "</div>";
+        } else if (t1State.exp === "die2") {
+          var d1 = 3, d2 = 5;
+          if (t1State.lastHitId) {
+            var parts = t1State.lastHitId.split(",");
+            d1 = parseInt(parts[0], 10);
+            d2 = parseInt(parts[1], 10);
+          }
+          var boardHtml = '<div class="iso-board-3d">';
+          for (var r = 1; r <= 6; r++) {
+            for (var c = 1; c <= 6; c++) {
+              var id = r + "," + c;
+              var cls = "iso-cell" + (selectedSet.has(id) ? " in-a" : "") + (t1State.lastHitId === id ? " rolled-hit" : "");
+              boardHtml += '<div class="' + cls + '" data-iso-id="' + id + '">' + r + "," + c + "</div>";
+            }
+          }
+          boardHtml += "</div>";
+
+          scene.innerHTML =
+            '<div style="display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:center;transform-style:preserve-3d;">' +
+              '<div style="display:flex;gap:14px;align-items:center;transform-style:preserve-3d;">' +
+                buildCube3DHTML(d1, t1State.spinCount, "accent-a", true) +
+                buildCube3DHTML(d2, t1State.spinCount, "accent-b", true) +
+              "</div>" +
+              boardHtml +
+            "</div>";
+
+          scene.querySelectorAll("[data-iso-id]").forEach(function (el) {
+            el.addEventListener("click", function () {
+              toggleT1Custom(el.getAttribute("data-iso-id"));
+            });
+          });
+        } else {
+          var spheresHtml = '<div class="sphere-rack-3d">';
+          T1_EXPERIMENTS.balls8.items.forEach(function (it) {
+            var inA = selectedSet.has(it.id);
+            var hit = t1State.lastHitId === it.id;
+            spheresHtml +=
+              '<button type="button" class="sphere-3d' + (inA ? " in-a" : "") + (hit ? " rolled-hit" : "") + '" data-ball-id="' + it.id + '">' +
+                '<span class="sphere-num">' + it.val + '</span><span class="sphere-sub">' + (inA ? "∈ A" : "∈ A'") + "</span>" +
+              "</button>";
+          });
+          spheresHtml += "</div>";
+          scene.innerHTML = spheresHtml;
+          scene.querySelectorAll("[data-ball-id]").forEach(function (el) {
+            el.addEventListener("click", function () {
+              toggleT1Custom(el.getAttribute("data-ball-id"));
+            });
+          });
+        }
+      }
+
+      function renderTab1() {
+        var cfg = T1_EXPERIMENTS[t1State.exp];
+        var items = cfg.items;
+        var selectedSet = getT1SelectedSet();
+        var isCustom = t1State.cond === "custom";
+        document.getElementById("t1-custom-hint").style.display = isCustom ? "inline-flex" : "none";
+
+        renderT1Scene3D(selectedSet);
+
+        var vis = document.getElementById("t1-visual-container");
+        vis.innerHTML = "";
+
+        if (t1State.exp === "die1") {
+          var row = document.createElement("div");
+          row.className = "sample-row";
+          items.forEach(function (item) {
+            var card = document.createElement("button");
+            card.type = "button";
+            card.className = "die-card" + (selectedSet.has(item.id) ? " in-a" : "") + (t1State.lastHitId === item.id ? " rolled-hit" : "");
+            card.innerHTML = diePipsHTML(item.val, true) + '<span class="die-label">Dadu ' + item.val + "</span>";
+            card.addEventListener("click", function () { toggleT1Custom(item.id); });
+            row.appendChild(card);
+          });
+          vis.appendChild(row);
+        } else if (t1State.exp === "balls8") {
+          var brow = document.createElement("div");
+          brow.className = "sample-row";
+          items.forEach(function (item) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "sphere-3d" + (selectedSet.has(item.id) ? " in-a" : "") + (t1State.lastHitId === item.id ? " rolled-hit" : "");
+            b.style.width = "52px";
+            b.style.height = "52px";
+            b.innerHTML = '<span class="sphere-num">' + item.val + '</span><span class="sphere-sub">' + (selectedSet.has(item.id) ? "∈ A" : "∈ A'") + "</span>";
+            b.addEventListener("click", function () { toggleT1Custom(item.id); });
+            brow.appendChild(b);
+          });
+          vis.appendChild(brow);
+        } else {
+          var scroll = document.createElement("div");
+          scroll.className = "matrix-scroll";
+          var tbl = document.createElement("table");
+          tbl.className = "dice-matrix";
+          var thead = "<thead><tr><th>D1 × D2</th>";
+          for (var c = 1; c <= 6; c++) thead += "<th>D2=" + c + "</th>";
+          thead += "</tr></thead><tbody>";
+          var rowsHtml = "";
+          for (var d1 = 1; d1 <= 6; d1++) {
+            rowsHtml += "<tr><th>D1=" + d1 + "</th>";
+            for (var d2 = 1; d2 <= 6; d2++) {
+              var id = d1 + "," + d2;
+              var cls = (selectedSet.has(id) ? "in-a" : "") + (t1State.lastHitId === id ? " rolled-hit" : "");
+              rowsHtml += '<td data-id="' + id + '" class="' + cls + '">(' + d1 + "," + d2 + ')<span class="matrix-sum">Σ=' + (d1 + d2) + "</span></td>";
+            }
+            rowsHtml += "</tr>";
+          }
+          tbl.innerHTML = thead + rowsHtml + "</tbody>";
+          tbl.querySelectorAll("td").forEach(function (td) {
+            td.addEventListener("click", function () { toggleT1Custom(td.getAttribute("data-id")); });
+          });
+          scroll.appendChild(tbl);
+          vis.appendChild(scroll);
+        }
+
+        var aList = items.filter(function (x) { return selectedSet.has(x.id); }).map(function (x) { return x.label; });
+        var nS = items.length;
+        var nA = aList.length;
+        var nAc = nS - nA;
+        document.getElementById("t1-set-list").innerHTML =
+          "<strong>S</strong> (" + nS + " titik) = {" + items.map(function (x) { return x.label; }).join(", ") + "}<br>" +
+          "<strong style='color:var(--event-a)'>A</strong> (" + nA + " titik) = {" + (aList.length ? aList.join(", ") : "∅ (himpunan kosong)") + "}";
+
+        var simpA = simplifyFraction(nA, nS);
+        var simpAc = simplifyFraction(nAc, nS);
+        document.getElementById("t1-analysis").innerHTML =
+          '<div class="stat-grid">' +
+            '<div class="stat-box"><div class="stat-label">Titik Sampel n(S)</div><div class="stat-val">' + nS + "</div></div>" +
+            '<div class="stat-box" style="border-color:var(--event-a-border);"><div class="stat-label" style="color:var(--event-a);">Kejadian n(A)</div><div class="stat-val">' + nA + "</div></div>" +
+            '<div class="stat-box"><div class="stat-label">Komplemen n(A\')</div><div class="stat-val">' + nAc + "</div></div>" +
+          "</div>" +
+          '<div class="formula-card">' +
+            '<div class="formula-title"><span>1. Peluang Kejadian A</span><span style="color:var(--event-a)">0 ≤ P(A) ≤ 1</span></div>' +
+            '<div class="math-line">P(A) = ' + fracHTML("n(A)", "n(S)") + " = " + fracHTML(nA, nS) + " = " + simpA.html + "</div>" +
+            probSummaryHTML(nA, nS, "green") +
+          "</div>" +
+          '<div class="formula-card">' +
+            '<div class="formula-title"><span>2. Peluang Komplemen Kejadian A\'</span><span>Bukan A</span></div>' +
+            '<div class="math-line">P(A\') = 1 − P(A) = 1 − ' + simpA.html + " = " + fracHTML(nAc, nS) + " = " + simpAc.html + "</div>" +
+            probSummaryHTML(nAc, nS, "") +
+          "</div>" +
+          (nA === 0
+            ? '<div class="callout warn"><strong>Kejadian Mustahil:</strong> Karena n(A) = 0, maka P(A) = 0 (tidak mungkin terjadi).</div>'
+            : nA === nS
+            ? '<div class="callout success"><strong>Kejadian Pasti:</strong> Karena n(A) = n(S), maka P(A) = 1 (pasti terjadi).</div>'
+            : '<div class="callout info"><div class="math-line" style="margin:0;"><strong>Sifat Komplemen:</strong> P(A) + P(A\') = ' + simpA.html + " + " + simpAc.html + " = <strong>1</strong>.</div></div>");
+
+        var simBox = document.getElementById("t1-sim-output");
+        if (t1State.simTrials > 0) {
+          simBox.classList.remove("hidden");
+          simBox.innerHTML =
+            '<div class="math-line" style="margin:0;font-size:0.86rem;">' +
+            "<strong>Uji Frekuensi Empiris:</strong> Dari <strong>" + t1State.simTrials + "</strong> kali percobaan, kejadian A muncul <strong>" + t1State.simHits + "</strong> kali " +
+            "(frekuensi relatif = " + fracHTML(t1State.simHits, t1State.simTrials) + " = <strong>" + formatPercent(t1State.simHits, t1State.simTrials) + "</strong>), " +
+            "dibandingkan peluang teoretis <strong>" + formatPercent(nA, nS) + "</strong>." +
+            "</div>";
+        } else {
+          simBox.classList.add("hidden");
+        }
+      }
+
+      function toggleT1Custom(id) {
+        if (t1State.cond !== "custom") {
+          t1State.customIds = new Set(getT1SelectedSet());
+          t1State.cond = "custom";
+          t1CondSelect.value = "custom";
+        }
+        if (t1State.customIds.has(id)) t1State.customIds.delete(id);
+        else t1State.customIds.add(id);
+        renderTab1();
+      }
+
+      function runT1Simulation(count) {
+        var items = T1_EXPERIMENTS[t1State.exp].items;
+        var selectedSet = getT1SelectedSet();
+        var lastId = null;
+        for (var i = 0; i < count; i++) {
+          var pick = items[Math.floor(Math.random() * items.length)];
+          lastId = pick.id;
+          t1State.simTrials++;
+          if (selectedSet.has(pick.id)) t1State.simHits++;
+        }
+        t1State.lastHitId = lastId;
+        t1State.spinCount++;
+        renderTab1();
+      }
+
+      t1ExpSelect.addEventListener("change", function () {
+        t1State.exp = t1ExpSelect.value;
+        t1State.lastHitId = null;
+        t1State.simTrials = 0;
+        t1State.simHits = 0;
+        populateT1Conditions();
+        renderTab1();
+      });
+
+      t1CondSelect.addEventListener("change", function () {
+        if (t1CondSelect.value === "custom" && t1State.cond !== "custom") {
+          t1State.customIds = new Set(getT1SelectedSet());
+        }
+        t1State.cond = t1CondSelect.value;
+        t1State.simTrials = 0;
+        t1State.simHits = 0;
+        renderTab1();
+      });
+
+      document.getElementById("t1-roll-one").addEventListener("click", function () { runT1Simulation(1); });
+      document.getElementById("t1-roll-50").addEventListener("click", function () { runT1Simulation(50); });
+      document.getElementById("t1-reset-sim").addEventListener("click", function () {
+        t1State.lastHitId = null;
+        t1State.simTrials = 0;
+        t1State.simHits = 0;
+        renderTab1();
+      });
+
+      /* ========================
+         TAB 2: KEJADIAN MAJEMUK (VENN 3D 16:9)
+         ======================== */
+      var T2_EXPERIMENTS = {
+        die2: {
+          items: buildTwoDiceSpace(),
+          condsA: [
+            { id: "double", label: "Mata dadu kembar (d₁ = d₂)", fn: function (x) { return x.d1 === x.d2; } },
+            { id: "sum_ge9", label: "Jumlah mata dadu ≥ 9", fn: function (x) { return x.sum >= 9; } },
+            { id: "d1_even", label: "Dadu pertama genap", fn: function (x) { return x.d1 % 2 === 0; } },
+            { id: "sum_eq7", label: "Jumlah mata dadu = 7", fn: function (x) { return x.sum === 7; } },
+            { id: "sum_le4", label: "Jumlah mata dadu ≤ 4", fn: function (x) { return x.sum <= 4; } }
+          ],
+          condsB: [
+            { id: "sum_eq8", label: "Jumlah mata dadu = 8", fn: function (x) { return x.sum === 8; } },
+            { id: "d2_odd", label: "Dadu kedua ganjil", fn: function (x) { return x.d2 % 2 === 1; } },
+            { id: "sum_ge10", label: "Jumlah mata dadu ≥ 10", fn: function (x) { return x.sum >= 10; } },
+            { id: "sum_eq7", label: "Jumlah mata dadu = 7", fn: function (x) { return x.sum === 7; } },
+            { id: "double", label: "Mata dadu kembar (d₁ = d₂)", fn: function (x) { return x.d1 === x.d2; } }
+          ]
+        },
+        balls12: {
+          items: [1,2,3,4,5,6,7,8,9,10,11,12].map(function (n) {
+            return { id: String(n), val: n, label: String(n) };
+          }),
+          condsA: [
+            { id: "even", label: "Nomor kelipatan 2 {2,4,6,8,10,12}", fn: function (x) { return x.val % 2 === 0; } },
+            { id: "prime", label: "Nomor prima {2,3,5,7,11}", fn: function (x) { return isPrime(x.val); } },
+            { id: "le4", label: "Nomor ≤ 4 {1,2,3,4}", fn: function (x) { return x.val <= 4; } },
+            { id: "fac12", label: "Faktor dari 12 {1,2,3,4,6,12}", fn: function (x) { return 12 % x.val === 0; } }
+          ],
+          condsB: [
+            { id: "mult3", label: "Nomor kelipatan 3 {3,6,9,12}", fn: function (x) { return x.val % 3 === 0; } },
+            { id: "ge8", label: "Nomor ≥ 8 {8,9,10,11,12}", fn: function (x) { return x.val >= 8; } },
+            { id: "mult5", label: "Nomor kelipatan 5 {5,10}", fn: function (x) { return x.val % 5 === 0; } },
+            { id: "odd", label: "Nomor ganjil {1,3,5,7,9,11}", fn: function (x) { return x.val % 2 === 1; } }
+          ]
+        }
+      };
+
+      var t2State = { exp: "die2", condA: "double", condB: "sum_eq8", focus: "all" };
+      var t2ExpEl = document.getElementById("t2-experiment");
+      var t2AEl = document.getElementById("t2-cond-a");
+      var t2BEl = document.getElementById("t2-cond-b");
+
+      function populateT2Selects() {
+        var cfg = T2_EXPERIMENTS[t2State.exp];
+        t2AEl.innerHTML = "";
+        cfg.condsA.forEach(function (c) {
+          var o = document.createElement("option");
+          o.value = c.id;
+          o.textContent = c.label;
+          t2AEl.appendChild(o);
+        });
+        t2BEl.innerHTML = "";
+        cfg.condsB.forEach(function (c) {
+          var o = document.createElement("option");
+          o.value = c.id;
+          o.textContent = c.label;
+          t2BEl.appendChild(o);
+        });
+        t2State.condA = cfg.condsA[0].id;
+        t2State.condB = cfg.condsB[0].id;
+        t2AEl.value = t2State.condA;
+        t2BEl.value = t2State.condB;
+      }
+
+      // 16:9 (640x360) 3D Extruded Isometric Venn Diagram SVG
+      function renderVenn3D16x9(containerId, onlyACount, bothCount, onlyBCount, outsideCount, isDisjoint) {
+        var total = onlyACount + bothCount + onlyBCount + outsideCount;
+        var cxA = isDisjoint ? 200 : 244;
+        var cxB = isDisjoint ? 440 : 396;
+        var container = document.getElementById(containerId);
+        container.innerHTML =
+          '<svg viewBox="0 0 640 360" role="img" aria-label="Diagram Venn 3D 16:9 Kejadian A dan B">' +
+            "<defs>" +
+              '<linearGradient id="bg3d-' + containerId + '" x1="0" y1="0" x2="1" y2="1">' +
+                '<stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/>' +
+              "</linearGradient>" +
+              '<radialGradient id="discA-' + containerId + '" cx="38%" cy="32%" r="68%">' +
+                '<stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.72"/>' +
+                '<stop offset="100%" stop-color="#047857" stop-opacity="0.48"/>' +
+              "</radialGradient>" +
+              '<radialGradient id="discB-' + containerId + '" cx="62%" cy="32%" r="68%">' +
+                '<stop offset="0%" stop-color="#fde68a" stop-opacity="0.72"/>' +
+                '<stop offset="100%" stop-color="#b45309" stop-opacity="0.48"/>' +
+              "</radialGradient>" +
+              '<filter id="drop3d-' + containerId + '" x="-20%" y="-20%" width="140%" height="140%">' +
+                '<feDropShadow dx="0" dy="10" stdDeviation="6" flood-color="#000000" flood-opacity="0.48"/>' +
+              "</filter>" +
+            "</defs>" +
+            '<rect width="640" height="360" fill="url(#bg3d-' + containerId + ')"/>' +
+            /* 3D Perspective Base Plate S */
+            '<polygon points="75,54 565,54 610,322 30,322" fill="rgba(255,255,255,0.05)" stroke="rgba(148,163,184,0.42)" stroke-width="2"/>' +
+            '<polygon points="30,322 610,322 610,334 30,334" fill="rgba(15,23,42,0.85)" stroke="rgba(148,163,184,0.3)" stroke-width="1"/>' +
+            '<text x="56" y="42" font-size="14" font-weight="800" fill="#93c5fd">DIAGRAM VENN 3D (16:9) • RUANG SAMPEL S, n(S) = ' + total + "</text>" +
+            '<text x="584" y="42" text-anchor="end" font-size="13" font-weight="700" fill="#cbd5e1">Luar (A ∪ B)\': ' + outsideCount + "</text>" +
+            /* 3D Extruded Cylinder Rim A */
+            '<ellipse cx="' + cxA + '" cy="204" rx="124" ry="86" fill="#064e3b" opacity="0.85"/>' +
+            /* 3D Extruded Cylinder Rim B */
+            '<ellipse cx="' + cxB + '" cy="204" rx="124" ry="86" fill="#78350f" opacity="0.85"/>' +
+            /* Top 3D Elliptical Discs */
+            '<ellipse cx="' + cxA + '" cy="186" rx="124" ry="86" fill="url(#discA-' + containerId + ')" stroke="#34d399" stroke-width="3" filter="url(#drop3d-' + containerId + ')"/>' +
+            '<ellipse cx="' + cxB + '" cy="186" rx="124" ry="86" fill="url(#discB-' + containerId + ')" stroke="#fbbf24" stroke-width="3" filter="url(#drop3d-' + containerId + ')"/>' +
+            /* Labels */
+            '<text x="' + (cxA - 48) + '" y="122" font-size="16" font-weight="900" fill="#a7f3d0">Kejadian A</text>' +
+            '<text x="' + (cxB + 48) + '" y="122" text-anchor="end" font-size="16" font-weight="900" fill="#fde68a">Kejadian B</text>' +
+            '<text x="' + (isDisjoint ? cxA : cxA - 40) + '" y="190" text-anchor="middle" font-size="30" font-weight="900" fill="#ffffff">' + onlyACount + "</text>" +
+            '<text x="' + (isDisjoint ? cxA : cxA - 40) + '" y="212" text-anchor="middle" font-size="12" font-weight="700" fill="#d1fae5">' + (isDisjoint ? "Hanya A" : "A \\ B") + "</text>" +
+            '<text x="' + (isDisjoint ? cxB : cxB + 40) + '" y="190" text-anchor="middle" font-size="30" font-weight="900" fill="#ffffff">' + onlyBCount + "</text>" +
+            '<text x="' + (isDisjoint ? cxB : cxB + 40) + '" y="212" text-anchor="middle" font-size="12" font-weight="700" fill="#fef3c7">' + (isDisjoint ? "Hanya B" : "B \\ A") + "</text>" +
+            (!isDisjoint
+              ? '<ellipse cx="320" cy="186" rx="44" ry="64" fill="rgba(139, 92, 246, 0.42)" stroke="#c4b5fd" stroke-width="2"/>' +
+                '<text x="320" y="188" text-anchor="middle" font-size="30" font-weight="900" fill="#ffffff">' + bothCount + "</text>" +
+                '<text x="320" y="212" text-anchor="middle" font-size="12" font-weight="800" fill="#ede9fe">A ∩ B</text>'
+              : '<text x="320" y="190" text-anchor="middle" font-size="15" font-weight="800" fill="#c4b5fd">A ∩ B = ∅</text>' +
+                '<text x="320" y="210" text-anchor="middle" font-size="11" font-weight="700" fill="#94a3b8">(Terpisah / Saling Lepas)</text>') +
+          "</svg>";
+      }
+
+      function renderTab2() {
+        var cfg = T2_EXPERIMENTS[t2State.exp];
+        var fnA = cfg.condsA.find(function (c) { return c.id === t2State.condA; }).fn;
+        var fnB = cfg.condsB.find(function (c) { return c.id === t2State.condB; }).fn;
+
+        var setA = new Set(), setB = new Set(), setBoth = new Set(), setUnion = new Set();
+        cfg.items.forEach(function (item) {
+          var a = fnA(item), b = fnB(item);
+          if (a) setA.add(item.id);
+          if (b) setB.add(item.id);
+          if (a && b) setBoth.add(item.id);
+          if (a || b) setUnion.add(item.id);
+        });
+
+        function cellClass(id) {
+          var a = setA.has(id), b = setB.has(id);
+          var base = (a && b) ? "in-both" : a ? "in-a" : b ? "in-b" : "";
+          var dim = false;
+          if (t2State.focus === "a") dim = !(a && !b);
+          else if (t2State.focus === "b") dim = !(!a && b);
+          else if (t2State.focus === "both") dim = !(a && b);
+          return base + (dim ? " dimmed" : "");
+        }
+
+        var vis = document.getElementById("t2-visual-container");
+        vis.innerHTML = "";
+        if (t2State.exp === "die2") {
+          var scroll = document.createElement("div");
+          scroll.className = "matrix-scroll";
+          var tbl = document.createElement("table");
+          tbl.className = "dice-matrix";
+          var html = "<thead><tr><th>D1 × D2</th>";
+          for (var c = 1; c <= 6; c++) html += "<th>D2=" + c + "</th>";
+          html += "</tr></thead><tbody>";
+          for (var d1 = 1; d1 <= 6; d1++) {
+            html += "<tr><th>D1=" + d1 + "</th>";
+            for (var d2 = 1; d2 <= 6; d2++) {
+              var id = d1 + "," + d2;
+              html += '<td class="' + cellClass(id) + '">(' + d1 + "," + d2 + ')<span class="matrix-sum">Σ=' + (d1 + d2) + "</span></td>";
+            }
+            html += "</tr>";
+          }
+          tbl.innerHTML = html + "</tbody>";
+          scroll.appendChild(tbl);
+          vis.appendChild(scroll);
+        } else {
+          var brow = document.createElement("div");
+          brow.className = "sample-row";
+          cfg.items.forEach(function (item) {
+            var b = document.createElement("div");
+            b.className = "sphere-3d " + cellClass(item.id);
+            b.style.width = "54px";
+            b.style.height = "54px";
+            var tag = setBoth.has(item.id) ? "A∩B" : setA.has(item.id) ? "A" : setB.has(item.id) ? "B" : "—";
+            b.innerHTML = '<span class="sphere-num">' + item.val + '</span><span class="sphere-sub">' + tag + "</span>";
+            brow.appendChild(b);
+          });
+          vis.appendChild(brow);
+        }
+
+        var nS = cfg.items.length, nA = setA.size, nB = setB.size, nBoth = setBoth.size, nUnion = setUnion.size;
+        var onlyA = nA - nBoth, onlyB = nB - nBoth, outside = nS - nUnion;
+        var isDisjoint = nBoth === 0;
+
+        renderVenn3D16x9("t2-venn-container", onlyA, nBoth, onlyB, outside, isDisjoint);
+
+        var pA = simplifyFraction(nA, nS);
+        var pB = simplifyFraction(nB, nS);
+        var pBoth = simplifyFraction(nBoth, nS);
+        var pUnion = simplifyFraction(nUnion, nS);
+
+        document.getElementById("t2-analysis").innerHTML =
+          '<div class="stat-grid">' +
+            '<div class="stat-box" style="border-color:var(--event-a-border)"><div class="stat-label" style="color:var(--event-a)">n(A) &amp; P(A)</div><div class="stat-val">' + nA + " " + pA.html + "</div></div>" +
+            '<div class="stat-box" style="border-color:var(--event-b-border)"><div class="stat-label" style="color:var(--event-b)">n(B) &amp; P(B)</div><div class="stat-val">' + nB + " " + pB.html + "</div></div>" +
+            '<div class="stat-box" style="border-color:var(--event-both-border)"><div class="stat-label" style="color:var(--event-both)">n(A ∩ B)</div><div class="stat-val">' + nBoth + " " + pBoth.html + "</div></div>" +
+          "</div>" +
+          '<div class="formula-card">' +
+            '<div class="formula-title"><span>Rumus Peluang Gabungan A ∪ B</span><span>n(S) = ' + nS + "</span></div>" +
+            '<div class="math-line">n(A ∪ B) = n(A) + n(B) − n(A ∩ B) = ' + nA + " + " + nB + " − " + nBoth + " = <strong>" + nUnion + "</strong></div>" +
+            '<div class="math-line">P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</div>' +
+            '<div class="math-line">= ' + fracHTML(nA, nS) + " + " + fracHTML(nB, nS) + " − " + fracHTML(nBoth, nS) + " = " + fracHTML(nUnion, nS) + " = " + pUnion.html + "</div>" +
+            probSummaryHTML(nUnion, nS, "purple") +
+          "</div>" +
+          (isDisjoint
+            ? '<div class="callout success"><strong>Status: Saling Lepas (Disjoint).</strong><br>Tidak ada anggota persekutuan (<code>A ∩ B = ∅</code>), sehingga <code>P(A ∩ B) = 0</code>. Rumus menjadi <code>P(A ∪ B) = P(A) + P(B)</code>.</div>'
+            : '<div class="callout info"><div class="math-line" style="margin:0;"><strong>Status: Tidak Saling Lepas.</strong> Irisan <code>A ∩ B</code> berjumlah <strong>' + nBoth + '</strong> titik sampel yang terhitung dua kali, sehingga dikurangi P(A ∩ B) = ' + pBoth.html + ".</div></div>");
+      }
+
+      document.querySelectorAll("[data-t2-focus]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("[data-t2-focus]").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          t2State.focus = btn.getAttribute("data-t2-focus");
+          renderTab2();
+        });
+      });
+
+      t2ExpEl.addEventListener("change", function () { t2State.exp = t2ExpEl.value; populateT2Selects(); renderTab2(); });
+      t2AEl.addEventListener("change", function () { t2State.condA = t2AEl.value; renderTab2(); });
+      t2BEl.addEventListener("change", function () { t2State.condB = t2BEl.value; renderTab2(); });
+
+      /* ========================
+         TAB 3: SALING LEPAS VS SALING BEBAS (3D 16:9)
+         ======================== */
+      var T3_DIE_RULES = {
+        lt3: function (n) { return n < 3; },
+        eq6: function (n) { return n === 6; },
+        gt4: function (n) { return n > 4; },
+        even: function (n) { return n % 2 === 0; },
+        odd: function (n) { return n % 2 === 1; },
+        prime: function (n) { return isPrime(n); },
+        div3: function (n) { return n % 3 === 0; }
+      };
+
+      var t3State = {
+        subMode: "disjoint",
+        dA: "lt3",
+        dB: "eq6",
+        dLastRoll: null,
+        dSpin: 0,
+        iScenario: "coin_die",
+        iA: "ang",
+        iB: "even",
+        iLast1: null,
+        iLast2: null,
+        iSpin: 0
+      };
+
+      var T3_INDEP_SCENARIOS = {
+        coin_die: {
+          stage1Name: "Percobaan 1 (Koin 3D)",
+          stage2Name: "Percobaan 2 (Dadu 3D)",
+          items1: [
+            { id: "Angka", label: "Angka (A)", short: "A" },
+            { id: "Gambar", label: "Gambar (G)", short: "G" }
+          ],
+          items2: [1, 2, 3, 4, 5, 6].map(function (n) {
+            return { id: String(n), val: n, label: "Dadu " + n };
+          }),
+          conds1: [
+            { id: "ang", label: "Muncul Angka {Angka}", fn: function (x) { return x.id === "Angka"; } },
+            { id: "gam", label: "Muncul Gambar {Gambar}", fn: function (x) { return x.id === "Gambar"; } }
+          ],
+          conds2: [
+            { id: "even", label: "Mata dadu genap {2, 4, 6}", fn: function (x) { return x.val % 2 === 0; } },
+            { id: "prime", label: "Mata dadu prima {2, 3, 5}", fn: function (x) { return isPrime(x.val); } },
+            { id: "ge5", label: "Mata dadu ≥ 5 {5, 6}", fn: function (x) { return x.val >= 5; } },
+            { id: "eq6", label: "Mata dadu = 6 {6}", fn: function (x) { return x.val === 6; } }
+          ]
+        },
+        bag_replace: {
+          stage1Name: "Pengambilan ke-1 (Kantong 6 Bola 3D)",
+          stage2Name: "Pengambilan ke-2 (Dikembalikan!)",
+          items1: [
+            { id: "M1", color: "Merah", label: "M1" },
+            { id: "M2", color: "Merah", label: "M2" },
+            { id: "M3", color: "Merah", label: "M3" },
+            { id: "M4", color: "Merah", label: "M4" },
+            { id: "B1", color: "Biru", label: "B1" },
+            { id: "B2", color: "Biru", label: "B2" }
+          ],
+          items2: [
+            { id: "M1", color: "Merah", label: "M1" },
+            { id: "M2", color: "Merah", label: "M2" },
+            { id: "M3", color: "Merah", label: "M3" },
+            { id: "M4", color: "Merah", label: "M4" },
+            { id: "B1", color: "Biru", label: "B1" },
+            { id: "B2", color: "Biru", label: "B2" }
+          ],
+          conds1: [
+            { id: "red", label: "Bola Merah (4 dari 6)", fn: function (x) { return x.color === "Merah"; } },
+            { id: "blue", label: "Bola Biru (2 dari 6)", fn: function (x) { return x.color === "Biru"; } }
+          ],
+          conds2: [
+            { id: "blue", label: "Bola Biru (2 dari 6)", fn: function (x) { return x.color === "Biru"; } },
+            { id: "red", label: "Bola Merah (4 dari 6)", fn: function (x) { return x.color === "Merah"; } }
+          ]
+        }
+      };
+
+      function renderTab3Disjoint() {
+        var fnA = T3_DIE_RULES[t3State.dA];
+        var fnB = T3_DIE_RULES[t3State.dB];
+        var nS = 6, nA = 0, nB = 0, nBoth = 0;
+
+        var activeVal = t3State.dLastRoll || 1;
+        var aActive = fnA(activeVal), bActive = fnB(activeVal);
+        var accent = (aActive && bActive) ? "" : aActive ? "accent-a" : bActive ? "accent-b" : "";
+        document.getElementById("t3-d-scene-3d").innerHTML =
+          '<div style="display:flex;align-items:center;gap:26px;flex-wrap:wrap;justify-content:center;transform-style:preserve-3d;">' +
+            buildCube3DHTML(activeVal, t3State.dSpin, accent, false) +
+            '<div style="background:rgba(15,23,42,0.78);border:1px solid rgba(148,163,184,0.3);border-radius:14px;padding:12px 16px;color:#f8fafc;max-width:250px;">' +
+              '<div style="font-size:0.75rem;color:#94a3b8;font-weight:700;">DADU 3D TUNGGAL</div>' +
+              '<div style="font-size:1.35rem;font-weight:900;">Mata Dadu ' + activeVal + "</div>" +
+              '<div style="font-size:0.83rem;color:#cbd5e1;margin-top:3px;">' +
+                (aActive && bActive ? "Masuk A dan B sekaligus" : aActive ? "Masuk Kejadian A saja" : bActive ? "Masuk Kejadian B saja" : "Di luar A dan B") +
+              "</div>" +
+            "</div>" +
+          "</div>";
+
+        var vis = document.getElementById("t3-disjoint-visual");
+        vis.innerHTML = "";
+        var row = document.createElement("div");
+        row.className = "sample-row";
+
+        for (var n = 1; n <= 6; n++) {
+          var a = fnA(n), b = fnB(n);
+          if (a) nA++;
+          if (b) nB++;
+          if (a && b) nBoth++;
+          var cls = "die-card " + (a && b ? "in-both" : a ? "in-a" : b ? "in-b" : "") + (t3State.dLastRoll === n ? " rolled-hit" : "");
+          var card = document.createElement("div");
+          card.className = cls;
+          card.innerHTML = diePipsHTML(n, true) + '<span class="die-label">Dadu ' + n + "</span>";
+          row.appendChild(card);
+        }
+        vis.appendChild(row);
+
+        var onlyA = nA - nBoth, onlyB = nB - nBoth, nUnion = nA + nB - nBoth, outside = nS - nUnion;
+        var isDisjoint = nBoth === 0;
+        renderVenn3D16x9("t3-disjoint-venn", onlyA, nBoth, onlyB, outside, isDisjoint);
+
+        var pUnion = simplifyFraction(nUnion, nS);
+        document.getElementById("t3-disjoint-analysis").innerHTML =
+          '<div class="formula-card">' +
+            '<div class="formula-title"><span>Perhitungan Peluang Gabungan</span><span>n(S) = 6</span></div>' +
+            '<div class="math-line">P(A) = ' + fracHTML(nA, nS) + ", &nbsp; P(B) = " + fracHTML(nB, nS) + ", &nbsp; P(A ∩ B) = " + fracHTML(nBoth, nS) + "</div>" +
+            (isDisjoint
+              ? '<div class="math-line">P(A ∪ B) = P(A) + P(B) = ' + fracHTML(nA, nS) + " + " + fracHTML(nB, nS) + " = " + fracHTML(nUnion, nS) + " = " + pUnion.html + "</div>"
+              : '<div class="math-line">P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = ' + fracHTML(nUnion, nS) + " = " + pUnion.html + "</div>") +
+            probSummaryHTML(nUnion, nS, isDisjoint ? "green" : "purple") +
+          "</div>" +
+          (isDisjoint
+            ? '<div class="callout success"><strong>Saling Lepas Terpenuhi (A ∩ B = ∅):</strong> Dalam 1 lemparan dadu, A dan B tidak mungkin muncul bersamaan sehingga <code>P(A ∩ B) = 0</code>.</div>'
+            : '<div class="callout warn"><strong>Belum Saling Lepas!</strong> Masih ada ' + nBoth + " mata dadu yang memenuhi A sekaligus B.</div>");
+
+        var log = document.getElementById("t3-disjoint-simlog");
+        if (t3State.dLastRoll !== null) {
+          var r = t3State.dLastRoll;
+          var inA = fnA(r), inB = fnB(r);
+          log.classList.remove("hidden");
+          log.innerHTML = "Hasil lemparan 3D: <strong>Mata dadu " + r + "</strong> → " +
+            (inA && inB ? "Masuk A dan B sekaligus (tidak saling lepas)." : inA ? "Masuk Kejadian A saja." : inB ? "Masuk Kejadian B saja." : "Tidak masuk A maupun B.");
+        } else {
+          log.classList.add("hidden");
+        }
+      }
+
+      function populateT3IndepSelects() {
+        var cfg = T3_INDEP_SCENARIOS[t3State.iScenario];
+        var sA = document.getElementById("t3-i-a");
+        var sB = document.getElementById("t3-i-b");
+        sA.innerHTML = "";
+        cfg.conds1.forEach(function (c) {
+          var o = document.createElement("option");
+          o.value = c.id;
+          o.textContent = c.label;
+          sA.appendChild(o);
+        });
+        sB.innerHTML = "";
+        cfg.conds2.forEach(function (c) {
+          var o = document.createElement("option");
+          o.value = c.id;
+          o.textContent = c.label;
+          sB.appendChild(o);
+        });
+        t3State.iA = cfg.conds1[0].id;
+        t3State.iB = cfg.conds2[0].id;
+        sA.value = t3State.iA;
+        sB.value = t3State.iB;
+      }
+
+      function renderTab3Indep() {
+        var cfg = T3_INDEP_SCENARIOS[t3State.iScenario];
+        var fn1 = cfg.conds1.find(function (c) { return c.id === t3State.iA; }).fn;
+        var fn2 = cfg.conds2.find(function (c) { return c.id === t3State.iB; }).fn;
+
+        var n1 = cfg.items1.length, n2 = cfg.items2.length;
+        var countA = cfg.items1.filter(fn1).length;
+        var countB = cfg.items2.filter(fn2).length;
+        var totalPairs = n1 * n2;
+        var bothPairs = countA * countB;
+
+        // 3D Stage for Two Independent Experiments
+        var scene3d = document.getElementById("t3-i-scene-3d");
+        if (t3State.iScenario === "coin_die") {
+          var coinId = t3State.iLast1 || "Angka";
+          var dieVal = t3State.iLast2 ? parseInt(t3State.iLast2, 10) : 4;
+          var coinSpin = t3State.iSpin * 360 + (coinId === "Gambar" ? 180 : 0);
+          scene3d.innerHTML =
+            '<div style="display:flex;align-items:center;gap:34px;flex-wrap:wrap;justify-content:center;transform-style:preserve-3d;">' +
+              '<div style="display:flex;flex-direction:column;align-items:center;gap:8px;transform-style:preserve-3d;">' +
+                '<div class="coin-3d" style="transform:rotateY(' + coinSpin + 'deg) rotateX(14deg);">' +
+                  '<div class="coin-face"><span>ANGKA</span></div>' +
+                  '<div class="coin-face back"><span>GAMBAR</span></div>' +
+                "</div>" +
+                '<div class="cube-shadow"></div>' +
+                '<span style="color:#a7f3d0;font-size:0.78rem;font-weight:800;">Tahap 1: ' + coinId + "</span>" +
+              "</div>" +
+              '<div style="color:#94a3b8;font-size:1.4rem;font-weight:900;">×</div>' +
+              '<div style="display:flex;flex-direction:column;align-items:center;gap:4px;transform-style:preserve-3d;">' +
+                buildCube3DHTML(dieVal, t3State.iSpin, "accent-b", false) +
+                '<span style="color:#fde68a;font-size:0.78rem;font-weight:800;">Tahap 2: Dadu ' + dieVal + "</span>" +
+              "</div>" +
+            "</div>";
+        } else {
+          var ob1 = cfg.items1.find(function (x) { return x.id === (t3State.iLast1 || "M1"); });
+          var ob2 = cfg.items2.find(function (x) { return x.id === (t3State.iLast2 || "B1"); });
+          scene3d.innerHTML =
+            '<div style="display:flex;align-items:center;gap:26px;flex-wrap:wrap;justify-content:center;transform-style:preserve-3d;">' +
+              '<div style="display:flex;flex-direction:column;align-items:center;gap:8px;">' +
+                '<div class="sphere-3d ' + (ob1.color === "Merah" ? "red" : "blue") + ' rolled-hit" style="width:68px;height:68px;"><span class="sphere-num">' + ob1.label + '</span><span class="sphere-sub">' + ob1.color + "</span></div>" +
+                '<span style="color:#a7f3d0;font-size:0.78rem;font-weight:800;">Ambil 1 (Dikembalikan)</span>' +
+              "</div>" +
+              '<div style="color:#38bdf8;font-size:1.3rem;font-weight:900;">⇄</div>' +
+              '<div style="display:flex;flex-direction:column;align-items:center;gap:8px;">' +
+                '<div class="sphere-3d ' + (ob2.color === "Merah" ? "red" : "blue") + ' rolled-hit" style="width:68px;height:68px;"><span class="sphere-num">' + ob2.label + '</span><span class="sphere-sub">' + ob2.color + "</span></div>" +
+                '<span style="color:#fde68a;font-size:0.78rem;font-weight:800;">Ambil 2 (Kantong Utuh)</span>' +
+              "</div>" +
+            "</div>";
+        }
+
+        var vis = document.getElementById("t3-indep-visual");
+        var html =
+          '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px;">' +
+            '<div class="subpanel" style="flex:1 1 200px;"><div class="subpanel-title"><span>' + cfg.stage1Name + '</span><span class="res-pill green">' + fracHTML(countA, n1) + "</span></div>" +
+              '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+              cfg.items1.map(function (it) {
+                var ok = fn1(it);
+                return '<span class="res-pill ' + (ok ? "green" : "") + '" style="' + (!ok ? "background:#f1f5f9;color:#64748b;" : "") + '">' + it.label + "</span>";
+              }).join("") +
+            "</div></div>" +
+            '<div class="subpanel" style="flex:1 1 200px;"><div class="subpanel-title"><span>' + cfg.stage2Name + '</span><span class="res-pill amber">' + fracHTML(countB, n2) + "</span></div>" +
+              '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+              cfg.items2.map(function (it) {
+                var ok = fn2(it);
+                return '<span class="res-pill ' + (ok ? "amber" : "") + '" style="' + (!ok ? "background:#f1f5f9;color:#64748b;" : "") + '">' + it.label + "</span>";
+              }).join("") +
+            "</div></div>" +
+          '</div>' +
+          '<div class="matrix-scroll"><table class="indep-grid"><thead><tr><th>Tahap 1 × Tahap 2</th>';
+
+        cfg.items2.forEach(function (it2) {
+          html += '<th class="' + (fn2(it2) ? "hl-b" : "") + '">' + it2.label + "</th>";
+        });
+        html += "</tr></thead><tbody>";
+
+        cfg.items1.forEach(function (it1) {
+          var hitA = fn1(it1);
+          html += '<tr><th class="' + (hitA ? "hl-a" : "") + '">' + it1.label + "</th>";
+          cfg.items2.forEach(function (it2) {
+            var hitB = fn2(it2);
+            var cls = (hitA && hitB) ? "in-both" : hitA ? "in-a" : hitB ? "in-b" : "";
+            var hitRoll = (t3State.iLast1 === it1.id && t3State.iLast2 === it2.id) ? " outline: 3px solid #2563eb;" : "";
+            html += '<td class="' + cls + '" style="' + hitRoll + '">' + (hitA && hitB ? "A∩B" : "•") + "</td>";
+          });
+          html += "</tr>";
+        });
+        html += "</tbody></table></div>";
+        vis.innerHTML = html;
+
+        var pA = simplifyFraction(countA, n1);
+        var pB = simplifyFraction(countB, n2);
+        var pBoth = simplifyFraction(bothPairs, totalPairs);
+
+        document.getElementById("t3-indep-analysis").innerHTML =
+          '<div class="formula-card">' +
+            '<div class="formula-title"><span>Perkalian Peluang Kejadian Saling Bebas</span><span>n(S) = ' + totalPairs + "</span></div>" +
+            '<div class="math-line">P(A) = ' + fracHTML(countA, n1) + " = " + pA.html + ", &nbsp; P(B) = " + fracHTML(countB, n2) + " = " + pB.html + "</div>" +
+            '<div class="math-line">P(A ∩ B) = P(A) × P(B) = ' + pA.html + " × " + pB.html + " = " + fracHTML(bothPairs, totalPairs) + " = " + pBoth.html + "</div>" +
+            probSummaryHTML(bothPairs, totalPairs, "purple") +
+          "</div>" +
+          '<div class="callout info"><strong>Mengapa Saling Bebas?</strong><br>Hasil percobaan ke-1 sama sekali tidak mengubah ruang sampel percobaan ke-2 (tetap ' + n2 + " kemungkinan), sehingga <code>P(B | A) = P(B)</code> dan <code>P(A ∩ B) = P(A) × P(B)</code>.</div>";
+
+        var log = document.getElementById("t3-indep-simlog");
+        if (t3State.iLast1 !== null) {
+          log.classList.remove("hidden");
+          var r1 = cfg.items1.find(function (x) { return x.id === t3State.iLast1; });
+          var r2 = cfg.items2.find(function (x) { return x.id === t3State.iLast2; });
+          var bothOk = fn1(r1) && fn2(r2);
+          log.innerHTML = "Hasil simulasi 3D: <strong>(" + r1.label + ", " + r2.label + ")</strong> → " +
+            (bothOk ? "<strong style='color:var(--event-both)'>Kejadian A dan B terjadi bersama (∈ A ∩ B)!</strong>" : "Belum memenuhi A dan B secara bersamaan.");
+        } else {
+          log.classList.add("hidden");
+        }
+      }
+
+      document.getElementById("t3-mode-disjoint").addEventListener("click", function () {
+        t3State.subMode = "disjoint";
+        this.classList.add("active");
+        document.getElementById("t3-mode-indep").classList.remove("active");
+        document.getElementById("t3-panel-disjoint").classList.remove("hidden");
+        document.getElementById("t3-panel-indep").classList.add("hidden");
+      });
+      document.getElementById("t3-mode-indep").addEventListener("click", function () {
+        t3State.subMode = "indep";
+        this.classList.add("active");
+        document.getElementById("t3-mode-disjoint").classList.remove("active");
+        document.getElementById("t3-panel-indep").classList.remove("hidden");
+        document.getElementById("t3-panel-disjoint").classList.add("hidden");
+      });
+
+      document.getElementById("t3-d-a").addEventListener("change", function (e) { t3State.dA = e.target.value; renderTab3Disjoint(); });
+      document.getElementById("t3-d-b").addEventListener("change", function (e) { t3State.dB = e.target.value; renderTab3Disjoint(); });
+      document.getElementById("t3-disjoint-roll").addEventListener("click", function () {
+        t3State.dLastRoll = Math.floor(Math.random() * 6) + 1;
+        t3State.dSpin++;
+        renderTab3Disjoint();
+      });
+
+      document.getElementById("t3-i-scenario").addEventListener("change", function (e) {
+        t3State.iScenario = e.target.value;
+        t3State.iLast1 = null;
+        t3State.iLast2 = null;
+        populateT3IndepSelects();
+        renderTab3Indep();
+      });
+      document.getElementById("t3-i-a").addEventListener("change", function (e) { t3State.iA = e.target.value; renderTab3Indep(); });
+      document.getElementById("t3-i-b").addEventListener("change", function (e) { t3State.iB = e.target.value; renderTab3Indep(); });
+      document.getElementById("t3-indep-roll").addEventListener("click", function () {
+        var cfg = T3_INDEP_SCENARIOS[t3State.iScenario];
+        t3State.iLast1 = cfg.items1[Math.floor(Math.random() * cfg.items1.length)].id;
+        t3State.iLast2 = cfg.items2[Math.floor(Math.random() * cfg.items2.length)].id;
+        t3State.iSpin++;
+        renderTab3Indep();
+      });
+
+      /* ========================
+         TAB 4: PELUANG BERSYARAT (3D 16:9)
+         ======================== */
+      var T4_SCENARIOS = {
+        balls_cb: {
+          items: [1, 2, 3, 4, 5, 6, 7, 8].map(function (n) {
+            return { id: String(n), val: n, color: n <= 4 ? "Merah" : "Biru", label: n + " (" + (n <= 4 ? "M" : "B") + ")" };
+          }),
+          condsB: [
+            { id: "blue", label: "Bola berwarna Biru {5, 6, 7, 8}", fn: function (x) { return x.color === "Biru"; } },
+            { id: "red", label: "Bola berwarna Merah {1, 2, 3, 4}", fn: function (x) { return x.color === "Merah"; } },
+            { id: "even", label: "Bola bernomor genap {2, 4, 6, 8}", fn: function (x) { return x.val % 2 === 0; } },
+            { id: "ge5", label: "Bola bernomor ≥ 5 {5, 6, 7, 8}", fn: function (x) { return x.val >= 5; } },
+            { id: "empty_test", label: "Bola bernomor > 8 (Uji Kasus n(B)=0)", fn: function (x) { return x.val > 8; } }
+          ],
+          condsA: [
+            { id: "prime", label: "Bola bernomor prima {2, 3, 5, 7}", fn: function (x) { return isPrime(x.val); } },
+            { id: "even", label: "Bola bernomor genap {2, 4, 6, 8}", fn: function (x) { return x.val % 2 === 0; } },
+            { id: "gt6", label: "Bola bernomor > 6 {7, 8}", fn: function (x) { return x.val > 6; } },
+            { id: "mult3", label: "Bola kelipatan 3 {3, 6}", fn: function (x) { return x.val % 3 === 0; } }
+          ]
+        },
+        die2_cond: {
+          items: buildTwoDiceSpace(),
+          condsB: [
+            { id: "sum_ge8", label: "Jumlah kedua dadu ≥ 8", fn: function (x) { return x.sum >= 8; } },
+            { id: "d1_even", label: "Dadu pertama genap", fn: function (x) { return x.d1 % 2 === 0; } },
+            { id: "sum_eq7", label: "Jumlah kedua dadu = 7", fn: function (x) { return x.sum === 7; } },
+            { id: "double", label: "Mata dadu kembar (d₁ = d₂)", fn: function (x) { return x.d1 === x.d2; } }
+          ],
+          condsA: [
+            { id: "both_even", label: "Kedua mata dadu genap", fn: function (x) { return x.d1 % 2 === 0 && x.d2 % 2 === 0; } },
+            { id: "double", label: "Mata dadu kembar (d₁ = d₂)", fn: function (x) { return x.d1 === x.d2; } },
+            { id: "sum_eq10", label: "Jumlah kedua dadu = 10", fn: function (x) { return x.sum === 10; } },
+            { id: "d2_gt4", label: "Dadu kedua > 4", fn: function (x) { return x.d2 > 4; } }
+          ]
+        }
+      };
+
+      var t4State = { scenario: "balls_cb", condB: "blue", condA: "prime" };
+      var t4ScenEl = document.getElementById("t4-scenario");
+      var t4BEl = document.getElementById("t4-cond-b");
+      var t4AEl = document.getElementById("t4-cond-a");
+
+      function populateT4Selects() {
+        var cfg = T4_SCENARIOS[t4State.scenario];
+        t4BEl.innerHTML = "";
+        cfg.condsB.forEach(function (c) {
+          var o = document.createElement("option");
+          o.value = c.id;
+          o.textContent = c.label;
+          t4BEl.appendChild(o);
+        });
+        t4AEl.innerHTML = "";
+        cfg.condsA.forEach(function (c) {
+          var o = document.createElement("option");
+          o.value = c.id;
+          o.textContent = c.label;
+          t4AEl.appendChild(o);
+        });
+        t4State.condB = cfg.condsB[0].id;
+        t4State.condA = cfg.condsA[0].id;
+        t4BEl.value = t4State.condB;
+        t4AEl.value = t4State.condA;
+      }
+
+      function renderTab4() {
+        var cfg = T4_SCENARIOS[t4State.scenario];
+        var fnB = cfg.condsB.find(function (c) { return c.id === t4State.condB; }).fn;
+        var fnA = cfg.condsA.find(function (c) { return c.id === t4State.condA; }).fn;
+
+        var nS = cfg.items.length, nB = 0, nBoth = 0;
+        cfg.items.forEach(function (it) {
+          var a = fnA(it), b = fnB(it);
+          if (b) nB++;
+          if (a && b) nBoth++;
+        });
+
+        document.getElementById("t4-badge-s").textContent = "n(S) = " + nS;
+        document.getElementById("t4-badge-b").textContent = "n(B) = " + nB;
+
+        // Render 16:9 3D Comparison Stage (S -> B)
+        var scene3d = document.getElementById("t4-scene-3d");
+        if (t4State.scenario === "balls_cb") {
+          var leftBalls = "", rightBalls = "";
+          cfg.items.forEach(function (it) {
+            var a = fnA(it), b = fnB(it);
+            var col = it.color === "Merah" ? "red" : "blue";
+            var clsL = (a && b) ? "in-both" : b ? "in-b" : a ? "in-a" : "";
+            var clsR = !b ? "dimmed" : (a ? "in-both" : "in-b");
+            leftBalls += '<div class="sphere-3d ' + col + " " + clsL + '" style="width:40px;height:40px;"><span class="sphere-num" style="font-size:0.85rem;">' + it.val + "</span></div>";
+            rightBalls += '<div class="sphere-3d ' + col + " " + clsR + '" style="width:40px;height:40px;"><span class="sphere-num" style="font-size:0.85rem;">' + it.val + "</span></div>";
+          });
+          scene3d.innerHTML =
+            '<div style="display:flex;align-items:center;gap:16px;width:96%;justify-content:center;flex-wrap:wrap;transform-style:preserve-3d;">' +
+              '<div style="flex:1 1 200px;background:rgba(15,23,42,0.78);border:1px solid rgba(148,163,184,0.35);border-radius:14px;padding:10px;text-align:center;">' +
+                '<div style="font-size:0.74rem;font-weight:800;color:#93c5fd;margin-bottom:8px;">AWAL S • n(S) = ' + nS + "</div>" +
+                '<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;">' + leftBalls + "</div>" +
+              "</div>" +
+              '<div style="color:#fbbf24;font-size:1.35rem;font-weight:900;">➔</div>' +
+              '<div style="flex:1 1 200px;background:rgba(15,23,42,0.78);border:1.5px solid rgba(251,191,36,0.6);border-radius:14px;padding:10px;text-align:center;">' +
+                '<div style="font-size:0.74rem;font-weight:800;color:#fde68a;margin-bottom:8px;">BERSYARAT B • n(B) = ' + nB + "</div>" +
+                '<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;">' + rightBalls + "</div>" +
+              "</div>" +
+            "</div>";
+        } else {
+          function isoBoardForCond(isAfter) {
+            var bHtml = '<div class="iso-board-3d" style="width:min(220px,38vw);">';
+            for (var r = 1; r <= 6; r++) {
+              for (var c = 1; c <= 6; c++) {
+                var item = { id: r + "," + c, d1: r, d2: c, sum: r + c };
+                var a = fnA(item), b = fnB(item);
+                var cls = "iso-cell " + (isAfter ? (!b ? "dimmed" : (a ? "in-both" : "in-b")) : ((a && b) ? "in-both" : b ? "in-b" : a ? "in-a" : ""));
+                bHtml += '<div class="' + cls + '">' + r + "," + c + "</div>";
+              }
+            }
+            return bHtml + "</div>";
+          }
+          scene3d.innerHTML =
+            '<div style="display:flex;align-items:center;gap:14px;justify-content:center;flex-wrap:wrap;transform-style:preserve-3d;">' +
+              '<div style="text-align:center;"><div style="font-size:0.72rem;font-weight:800;color:#93c5fd;margin-bottom:4px;">AWAL S (' + nS + ")</div>" + isoBoardForCond(false) + "</div>" +
+              '<div style="color:#fbbf24;font-size:1.3rem;font-weight:900;">➔</div>' +
+              '<div style="text-align:center;"><div style="font-size:0.72rem;font-weight:800;color:#fde68a;margin-bottom:4px;">BERSYARAT B (' + nB + ")</div>" + isoBoardForCond(true) + "</div>" +
+            "</div>";
+        }
+
+        function buildMiniVisual(isAfter) {
+          if (t4State.scenario === "balls_cb") {
+            var wrap = '<div class="sample-row" style="gap:8px;">';
+            cfg.items.forEach(function (it) {
+              var a = fnA(it), b = fnB(it);
+              var colorCls = it.color === "Merah" ? "red" : "blue";
+              var stateCls = isAfter ? (!b ? " dimmed" : (a ? " in-both" : " in-b")) : ((a && b) ? " in-both" : b ? " in-b" : a ? " in-a" : "");
+              var subTxt = isAfter ? (!b ? "Gugur" : (a ? "A∩B" : "∈ B")) : it.color;
+              wrap += '<div class="sphere-3d ' + colorCls + stateCls + '" style="width:52px;height:52px;"><span class="sphere-num">' + it.val + '</span><span class="sphere-sub">' + subTxt + "</span></div>";
+            });
+            return wrap + "</div>";
+          } else {
+            var m = '<div class="matrix-scroll"><table class="dice-matrix" style="min-width:250px;"><thead><tr><th></th>';
+            for (var c = 1; c <= 6; c++) m += "<th>" + c + "</th>";
+            m += "</tr></thead><tbody>";
+            for (var d1 = 1; d1 <= 6; d1++) {
+              m += "<tr><th>" + d1 + "</th>";
+              for (var d2 = 1; d2 <= 6; d2++) {
+                var item = { id: d1 + "," + d2, d1: d1, d2: d2, sum: d1 + d2 };
+                var a = fnA(item), b = fnB(item);
+                var cls = isAfter ? (!b ? "dimmed" : (a ? "in-both" : "in-b")) : ((a && b) ? "in-both" : b ? "in-b" : a ? "in-a" : "");
+                m += '<td class="' + cls + '" style="padding:4px 2px;font-size:0.7rem;">' + d1 + "," + d2 + "</td>";
+              }
+              m += "</tr>";
+            }
+            return m + "</tbody></table></div>";
+          }
+        }
+
+        document.getElementById("t4-visual-before").innerHTML = buildMiniVisual(false);
+        document.getElementById("t4-visual-after").innerHTML = buildMiniVisual(true);
+
+        var pB = simplifyFraction(nB, nS);
+        var pBoth = simplifyFraction(nBoth, nS);
+        var analysis = document.getElementById("t4-analysis");
+
+        if (nB === 0) {
+          analysis.innerHTML =
+            '<div class="stat-grid">' +
+              '<div class="stat-box"><div class="stat-label">Awal n(S)</div><div class="stat-val">' + nS + "</div></div>" +
+              '<div class="stat-box"><div class="stat-label">Syarat n(B)</div><div class="stat-val" style="color:var(--danger)">0</div></div>' +
+              '<div class="stat-box"><div class="stat-label">n(A ∩ B)</div><div class="stat-val">0</div></div>' +
+            "</div>" +
+            '<div class="callout danger"><strong>Pembagian dengan Nol Dicegah:</strong> Karena syarat B tidak memiliki anggota (<code>n(B) = 0</code>), maka <code>P(A | B)</code> <strong>tidak terdefinisi</strong>. Pilih syarat B dengan <code>n(B) &gt; 0</code>.</div>';
+          return;
+        }
+
+        var pCond = simplifyFraction(nBoth, nB);
+        analysis.innerHTML =
+          '<div class="stat-grid">' +
+            '<div class="stat-box"><div class="stat-label">Awal n(S)</div><div class="stat-val">' + nS + "</div></div>" +
+            '<div class="stat-box" style="border-color:var(--event-b-border);"><div class="stat-label" style="color:var(--event-b);">Syarat n(B)</div><div class="stat-val">' + nB + "</div></div>" +
+            '<div class="stat-box" style="border-color:var(--event-both-border);"><div class="stat-label" style="color:var(--event-both);">Irisan n(A ∩ B)</div><div class="stat-val">' + nBoth + "</div></div>" +
+          "</div>" +
+          '<div class="formula-card">' +
+            '<div class="formula-title"><span>Langkah 1: Peluang dalam Ruang Sampel Awal S</span><span>Penyebut = ' + nS + "</span></div>" +
+            '<div class="math-line">P(B) = ' + fracHTML(nB, nS) + " = " + pB.html + ", &nbsp;&nbsp; P(A ∩ B) = " + fracHTML(nBoth, nS) + " = " + pBoth.html + "</div>" +
+          "</div>" +
+          '<div class="formula-card">' +
+            '<div class="formula-title"><span>Langkah 2 &amp; 3: Penyempitan S → B (Penyebut = n(B))</span><span>Penyebut = ' + nB + "</span></div>" +
+            '<div class="math-line">P(A | B) = ' + fracHTML("n(A ∩ B)", "n(B)") + " = " + fracHTML(nBoth, nB) + " = " + pCond.html + "</div>" +
+            '<div class="math-line">Atau via peluang: ' + fracHTML("P(A ∩ B)", "P(B)") + " = " + nestedFracHTML(nBoth, nS, nB, nS) + " = " + pCond.html + "</div>" +
+            probSummaryHTML(nBoth, nB, "purple") +
+          "</div>" +
+          '<div class="callout info"><strong>Mengapa Penyebutnya Berubah?</strong><br>Karena kejadian <strong>B</strong> sudah pasti terjadi, ' + (nS - nB) + " titik sampel di luar B gugur. Penyebut menyempit dari <strong>" + nS + "</strong> menjadi <strong>" + nB + "</strong>.</div>";
+      }
+
+      t4ScenEl.addEventListener("change", function () { t4State.scenario = t4ScenEl.value; populateT4Selects(); renderTab4(); });
+      t4BEl.addEventListener("change", function () { t4State.condB = t4BEl.value; renderTab4(); });
+      t4AEl.addEventListener("change", function () { t4State.condA = t4AEl.value; renderTab4(); });
+
+      /* ========================
+         TANTANGAN EKSPLORASI (SEMUA GARIS MENDATAR)
+         ======================== */
+      var challengeSolved = [false, false, false];
+
+      function updateScoreUI() {
+        var total = challengeSolved.filter(Boolean).length;
+        document.getElementById("challenge-score-badge").textContent = "Terselesaikan: " + total + " dari 3";
+        document.getElementById("header-score-pill").textContent = "Skor Tantangan: " + total + " dari 3";
+      }
+
+      var c1PrimeA = new Set([2, 3, 5]);
+      var c1SelectedB = new Set();
+      var c1Row = document.getElementById("c1-dice-toggles");
+
+      function renderC1Toggles() {
+        c1Row.innerHTML = "";
+        for (var n = 1; n <= 6; n++) {
+          (function (val) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "die-toggle" + (c1PrimeA.has(val) ? " is-a" : "") + (c1SelectedB.has(val) ? " selected" : "");
+            btn.textContent = String(val);
+            btn.title = c1PrimeA.has(val) ? "Anggota A" : "Klik untuk pilih ke B";
+            btn.addEventListener("click", function () {
+              if (c1SelectedB.has(val)) c1SelectedB.delete(val);
+              else c1SelectedB.add(val);
+              renderC1Toggles();
+            });
+            c1Row.appendChild(btn);
+          })(n);
+        }
+        var sortedB = Array.from(c1SelectedB).sort();
+        document.getElementById("c1-live-preview").textContent =
+          "B = {" + (sortedB.length ? sortedB.join(", ") : " ") + "} • n(B) = " + sortedB.length;
+      }
+
+      document.getElementById("c1-check").addEventListener("click", function () {
+        var fb = document.getElementById("c1-feedback");
+        fb.className = "callout";
+        var overlap = Array.from(c1SelectedB).filter(function (x) { return c1PrimeA.has(x); });
+        var unionSize = new Set(Array.from(c1PrimeA).concat(Array.from(c1SelectedB))).size;
+
+        if (overlap.length > 0) {
+          fb.classList.add("danger");
+          fb.innerHTML = "<strong>Belum tepat:</strong> Anggota <code>{" + overlap.join(", ") + "}</code> ada di A sekaligus B, sehingga tidak saling lepas (<code>A ∩ B ≠ ∅</code>).";
+        } else if (unionSize !== 5) {
+          fb.classList.add("warn");
+          fb.innerHTML = '<div class="math-line" style="margin:0;font-size:0.86rem;"><strong>Hampir!</strong> A dan B sudah saling lepas, tetapi n(A ∪ B) = ' + unionSize + ", sehingga P(A ∪ B) = " + fracHTML(unionSize, 6) + ". Pilih tepat <strong>2 angka</strong> selain {2, 3, 5}.</div>";
+        } else {
+          fb.classList.add("success");
+          fb.innerHTML = '<div class="math-line" style="margin:0;font-size:0.86rem;"><strong>Tepat sekali!</strong> Karena A ∩ B = ∅ dan n(B) = 2, maka P(A ∪ B) = ' + fracHTML(3, 6) + " + " + fracHTML(2, 6) + " = " + fracHTML(5, 6) + " (contoh B = {1, 4}, {1, 6}, atau {4, 6}).</div>";
+          challengeSolved[0] = true;
+          updateScoreUI();
+        }
+      });
+
+      document.getElementById("c1-open-lab").addEventListener("click", function () {
+        switchTab("tab3");
+        document.getElementById("t3-mode-disjoint").click();
+        document.getElementById("t3-d-a").value = "prime";
+        t3State.dA = "prime";
+        renderTab3Disjoint();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      document.getElementById("c2-check").addEventListener("click", function () {
+        var fb = document.getElementById("c2-feedback");
+        fb.className = "callout";
+        var num = parseInt(document.getElementById("c2-num").value, 10);
+        var den = parseInt(document.getElementById("c2-den").value, 10);
+        if (isNaN(num) || isNaN(den) || den <= 0) {
+          fb.classList.add("warn");
+          fb.innerHTML = "Masukkan pembilang dan penyebut yang valid (penyebut &gt; 0).";
+          return;
+        }
+        if (num === 5 && den === 18) {
+          fb.classList.add("success");
+          fb.innerHTML = '<div class="math-line" style="margin:0;font-size:0.86rem;"><strong>Benar!</strong> n(A)=6, n(B)=5, irisan (4,4) = 1, sehingga P(A ∪ B) = ' + fracHTML("6 + 5 − 1", 36) + " = " + fracHTML(10, 36) + " = " + fracHTML(5, 18) + ".</div>";
+          challengeSolved[1] = true;
+          updateScoreUI();
+        } else if (num * 18 === den * 5) {
+          fb.classList.add("warn");
+          fb.innerHTML = '<div class="math-line" style="margin:0;font-size:0.86rem;"><strong>Nilainya benar, tetapi belum sederhana!</strong> Sederhanakan ' + fracHTML(num, den) + " menjadi " + fracHTML(5, 18) + ".</div>";
+        } else {
+          fb.classList.add("danger");
+          fb.innerHTML = "<strong>Belum tepat.</strong> Jangan lupa kurangi irisannya <code>(4, 4)</code> yang terhitung dua kali! Klik <em>Lihat di Tab 2</em>.";
+        }
+      });
+
+      document.getElementById("c2-open-lab").addEventListener("click", function () {
+        switchTab("tab2");
+        t2State.exp = "die2";
+        t2ExpEl.value = "die2";
+        populateT2Selects();
+        t2State.condA = "double";
+        t2State.condB = "sum_eq8";
+        t2AEl.value = "double";
+        t2BEl.value = "sum_eq8";
+        renderTab2();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      document.getElementById("c3-check").addEventListener("click", function () {
+        var fb = document.getElementById("c3-feedback");
+        fb.className = "callout";
+        var num = parseInt(document.getElementById("c3-num").value, 10);
+        var den = parseInt(document.getElementById("c3-den").value, 10);
+        if (isNaN(num) || isNaN(den) || den <= 0) {
+          fb.classList.add("warn");
+          fb.innerHTML = "Masukkan pembilang dan penyebut yang valid (penyebut &gt; 0).";
+          return;
+        }
+        if (num === 1 && den === 2) {
+          fb.classList.add("success");
+          fb.innerHTML = '<div class="math-line" style="margin:0;font-size:0.86rem;"><strong>Benar!</strong> Bola Biru ada 4 ({5,6,7,8}) dan yang prima ada 2 ({5,7}), maka P(A | B) = ' + fracHTML(2, 4) + " = " + fracHTML(1, 2) + ".</div>";
+          challengeSolved[2] = true;
+          updateScoreUI();
+        } else if (num * 2 === den * 1) {
+          fb.classList.add("warn");
+          fb.innerHTML = '<div class="math-line" style="margin:0;font-size:0.86rem;"><strong>Nilainya tepat!</strong> Sederhanakan ' + fracHTML(num, den) + " menjadi " + fracHTML(1, 2) + ".</div>";
+        } else {
+          fb.classList.add("danger");
+          fb.innerHTML = "<strong>Belum tepat.</strong> Persempit ruang sampel ke bola Biru saja <code>{5, 6, 7, 8}</code> (n(B)=4), lalu hitung berapa yang prima.";
+        }
+      });
+
+      document.getElementById("c3-open-lab").addEventListener("click", function () {
+        switchTab("tab4");
+        t4State.scenario = "balls_cb";
+        t4ScenEl.value = "balls_cb";
+        populateT4Selects();
+        t4State.condB = "blue";
+        t4State.condA = "prime";
+        t4BEl.value = "blue";
+        t4AEl.value = "prime";
+        renderTab4();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      /* ========================
+         MODE LAYAR 16:9 & LINTAS PERANGKAT
+         ======================== */
+      var screenModes = [
+        { cls: "", label: "Layar: 16:9 Adaptif" },
+        { cls: "force-16x9", label: "Layar: Kunci 16:9" },
+        { cls: "responsive-full", label: "Layar: Gulir Penuh" }
+      ];
+      var screenModeIdx = 0;
+      var screenBtn = document.getElementById("toggle-screen-mode");
+      screenBtn.addEventListener("click", function () {
+        screenModeIdx = (screenModeIdx + 1) % screenModes.length;
+        document.body.classList.remove("force-16x9", "responsive-full");
+        if (screenModes[screenModeIdx].cls) {
+          document.body.classList.add(screenModes[screenModeIdx].cls);
+        }
+        screenBtn.textContent = screenModes[screenModeIdx].label;
+      });
+
+      document.getElementById("jump-challenges-btn").addEventListener("click", function () {
+        var el = document.getElementById("challenges-section");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      /* ========================
+         INISIALISASI KAMERA 3D & LAB
+         ======================== */
+      attachOrbitControls("t1-stage-3d", "t1-scene-3d", "t1-reset-cam", -4, 0);
+      attachOrbitControls("t3-d-stage-3d", "t3-d-scene-3d", "t3-d-reset-cam", -4, 0);
+      attachOrbitControls("t3-i-stage-3d", "t3-i-scene-3d", "t3-i-reset-cam", -4, 0);
+      attachOrbitControls("t4-stage-3d", "t4-scene-3d", "t4-reset-cam", -3, 0);
+
+      populateT1Conditions();
+      renderTab1();
+      populateT2Selects();
+      renderTab2();
+      renderTab3Disjoint();
+      populateT3IndepSelects();
+      renderTab3Indep();
+      populateT4Selects();
+      renderTab4();
+      renderC1Toggles();
+      updateScoreUI();
+    })();
+  </script>
+</body>
+</html>

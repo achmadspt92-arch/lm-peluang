@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Lab Peluang</string>
+    <string name="app_subtitle">Lab Maya Matematika • Kelas XII</string>
+    <string name="action_reset">Muat Ulang Lab</string>
+    <string name="action_export_html">Ekspor Berkas HTML</string>
+    <string name="action_fullscreen">Mode Layar Penuh</string>
+    <string name="action_exit_fullscreen">Keluar Layar Penuh</string>
+    <string name="export_success">Berkas HTML mandiri berhasil disimpan</string>
+    <string name="export_failed">Gagal menyimpan berkas HTML</string>
+</resources>
